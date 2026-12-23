@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>旅行大肥鱼 · 早出晚归</title>
+<title>鱼塘 · 早出晚归</title>
 <style>
 *{box-sizing:border-box}
 :root{color-scheme:light;--ink:#243f4c;--soft:#627678;--sea:#136e70;--edge:#e5e6da}
@@ -88,14 +88,14 @@ h1,h2{font-size:19px}.action{gap:10px}.action .main{padding:9px 16px;font-size:1
 
 <main>
 <header>
-  <div class="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><path fill="#278d91" d="M4 22Q15 3 34 18L44 11L42 22L45 33L33 27Q13 40 4 22Z"/><circle cx="14" cy="20" r="2.5" fill="white"/><path fill="none" stroke="#55b3ae" stroke-width="3" stroke-linecap="round" d="M7 34q9 6 22 0M12 7l-2-3m8 4 3-5"/></svg>旅行大肥鱼</div>
+  <div class="brand"><svg viewBox="0 0 48 40" aria-hidden="true"><path fill="#278d91" d="M4 22Q15 3 34 18L44 11L42 22L45 33L33 27Q13 40 4 22Z"/><circle cx="14" cy="20" r="2.5" fill="white"/><path fill="none" stroke="#55b3ae" stroke-width="3" stroke-linecap="round" d="M7 34q9 6 22 0M12 7l-2-3m8 4 3-5"/></svg>鱼塘</div>
   <button class="link" id="book"><svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="13" height="16" rx="2"/><path d="M2 6h4M2 10h4M2 14h4M9 6h5"/></svg>旅行手账</button>
 </header>
 <section class="panel">
 <div id="scene" data-time="morning">
 <img id="landscape" src="../assets/harbor.svg" alt="">
 <div id="clock" class="clock"></div>
-<img src="../assets/icon.png" alt="坐在码头钓鱼的大肥鱼" id="fish">
+<img src="../assets/icon.png" alt="坐在塘边钓鱼的大肥鱼" id="fish">
 <div id="speech"></div>
 <button hidden id="mail" aria-label="打开信箱"></button>
 </div>
@@ -129,7 +129,7 @@ const routes = [
   ['动画放映室','星星','纸星星','散场的时候，大家都没急着走。','片尾有颗星星一直没落下去。我等到灯亮，才发现是粘在银幕上的一小片金纸。回来路上，我也折了一颗。','今天想坐最后一排。'],
   ['诗里的渡口','书签','芦叶书签','今天读到一首诗，里面的船没有人划。','我在河边读了三遍「野渡无人舟自横」。最后一遍，一片芦叶落在书页里，正好停在那个「舟」字上。','书里还有芦叶的味道。'],
   ['B 站放映角','纸船','歪头小纸船','我把同一段视频倒回去看了七遍。','跟着视频折纸船，最后一步怎么都学不会。结果它歪着脑袋也能浮！我把它带回来，想试试你那只大碗。','小纸船还浮着吗？'],
-  ['鱼塘边','信','一封回家信','塘边有个问题，我坐在那儿想了好久。','看见有人问，鱼会认得回家的路吗？我没回帖，画了张地图给你。从哪儿开始画，最后都绕回了咱们的信箱。','地图上又多了个点。'],
+  ['逛帖子','信','一封回家信','塘边有个问题，我坐在那儿想了好久。','看见有人问，鱼会认得回家的路吗？我没回帖，画了张地图给你。从哪儿开始画，最后都绕回了咱们的信箱。','地图上又多了个点。'],
 ]
 const itemLines = [
   ['我把饭团分成两半，一半自己吃，一半递给了阿渡。','我给阿渡拍了张照。他说，怎么只拍我一个？','我问阿渡能不能装一瓶河水。他说，只有两个人扛才不沉。'],
@@ -207,7 +207,7 @@ function render() {
   $('clock').innerHTML = clockIcon+(demo()?'第 '+state.day+' 天　'+(trip?'12:30':back?'18:00':'08:00'):dateLabel(now)+'　'+hour(now))
   const tray = $('tray')
   if (trip) {
-    tray.innerHTML = '<div class="line"><h1>大肥鱼出门了</h1><span class="tag">18:00 回家</span></div><p class="sub">码头只剩下海风。等它回来，就知道今天去了哪里。</p>'+
+    tray.innerHTML = '<div class="line"><h1>大肥鱼在塘里玩呢</h1><span class="tag">18:00 回家</span></div><p class="sub">塘里的荷花开了。等它回来，就知道今天去了哪里。</p>'+
       (noon?'<button class="letter" id="note" aria-expanded="'+trip.read+'">'+picture('信')+'<span><b>'+(trip.read?'大肥鱼写道': '信箱里多了一封信')+'</b>'+(trip.read?routes[trip.id][3]:'拆开看看')+'</span><span>'+(trip.read?'−':'＋')+'</span></button>':'')+
       action('傍晚再见','关掉页面也没关系。',demo()?'直接到傍晚':'','skip')
     if (noon) $('note').onclick = mail
@@ -219,12 +219,12 @@ function render() {
       '<div class="line"><h1>'+place+'</h1><span class="tag">今日明信片</span></div><p class="story">'+tale(last)+'</p><div class="present">'+picture(icon)+'<div><small>带给你的伴手礼</small><b>'+gift+'</b></div></div>'+
       (!last.read?'<details class="previous"><summary>还有一封路上的信</summary>'+note+'</details>':'')+
       action('已收进旅行手账','今天就讲到这儿，晚安。',demo()?'新的一天':'翻翻手账','next'):
-      '<h1>大肥鱼到家了</h1><p class="sub">小包里鼓鼓的，藏着一件给你的礼物。</p>'+action('今天去了哪里？','它已经等不及要告诉你了。','听它讲讲','open')
+      '<h1>大肥鱼游回来了</h1><p class="sub">小包里鼓鼓的，藏着一件给你的礼物。</p>'+action('今天去了哪里？','它已经等不及要告诉你了。','听它讲讲','open')
     if (last.open) $('next').onclick = demo()?()=>{state.day++;state.pack=0;save();render()}:showAlbum
     else $('open').onclick = ()=>{last.open=true;save();render()}
   } else if (dark) {
     $('speech').textContent = '明早见，记得叫我呀。'
-    tray.innerHTML = '<h1>码头亮灯了</h1><p class="sub">今天在家歇一晚。明天出发，傍晚六点回来。</p>'+action('想现在试试？','快进体验会单独保存。','体验一天','try')
+    tray.innerHTML = '<h1>鱼塘亮灯了</h1><p class="sub">今天在家歇一晚。明天出发，傍晚六点回来。</p>'+action('想现在试试？','快进体验会单独保存。','体验一天','try')
     $('try').onclick = ()=>{ $('mode').value='demo';load() }
   } else {
     const pack = packs[state.pack]
@@ -232,7 +232,7 @@ function render() {
     tray.innerHTML = '<div class="line"><h1>给它带点什么？</h1><span class="tag">在家</span></div><p class="sub">带一件就好，也可以空手出门。去哪儿由它自己决定。</p>'+
       '<div class="options">'+packs.map(([label],i)=>'<button class="item" aria-pressed="'+(state.pack===i)+'">'+picture(label)+label+'</button>').join('')+'</div>'+
       '<p class="hint">'+(pack?pack[1]:'两手空空，也能捡到宝贝。')+'</p>'+
-      action('今天 18:00 回家','故事和礼物都替你留着。','送它出门','go')
+      action('今天 18:00 回家','故事和礼物都替你留着。','一键出游','go')
     tray.querySelectorAll('.item').forEach((el,i)=>el.onclick=()=>{
       state.pack=state.pack===i?null:i
       save()

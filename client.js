@@ -279,8 +279,8 @@ window.__ModuleLoader__.load({
       const ready = !blocked && data.canDayTrip
       const last = data.postcards.find(c => c.gift)
       const reveal = home && opened === home.returnAt
-      const speech = day ? '收拾好就出发！' : home ? '我回来啦！' : last ? '还记得那份' + last.gift + '吗？' : '今天去哪儿，让我想想。'
-      const title = day ? away ? '大肥鱼出门了' : '正在收拾行囊' : home ? '大肥鱼到家了' : data.canDayTrip ? '给它带点什么？' : '今晚在家'
+      const speech = day ? '收拾好就出发！' : home ? '我回来啦！' : last ? '还记得那份' + last.gift + '吗？' : '今天在塘里玩什么呢？'
+      const title = day ? away ? '大肥鱼在塘里玩呢' : '正在收拾行囊' : home ? '大肥鱼游回来了' : data.canDayTrip ? '给它带点什么？' : '今晚在家'
       return h('section', { className: 'pond-hero' },
         h('div', { className: 'pond-pier' },
           h('img', { src: API + '/harbor.svg#' + (away && day.note ? 'day' : !day && !data.canDayTrip ? 'eve' : 'morning'), alt: '' }),
@@ -289,11 +289,11 @@ window.__ModuleLoader__.load({
             letter.current.open = !letter.current.open
             letter.current.scrollIntoView({ block:'nearest' })
           } }),
-          h('b', null, day ? away ? '出游中 · 18:00 回家' : '准备出发' : home ? '傍晚 · 到家' : '旅行大肥鱼'),
+          h('b', null, day ? away ? '出游中 · 18:00 回家' : '准备出发' : home ? '傍晚 · 到家' : '鱼塘'),
           !away && h('span', null, speech)),
         h('div', { className: 'pond-bag', 'aria-live': 'polite' },
           h('div', { className: 'pond-line' }, h('strong', null, title),
-            data.canDayTrip && h('small', null, '自主选站 · 18:00 回家')),
+            data.canDayTrip && h('small', null, '自选玩法 · 18:00 回家')),
           day ? h('small', null, away ? (day.pack ? '带着' + day.pack + '出门了。' : '轻装出发了。') + '可以关掉 DSH，晚上再听它讲。' : '正在准备这趟旅程，等出门后就能关闭 DSH。') : null,
           day?.note && h('details', { ref: letter }, h('summary', null, '信箱里多了一封信'), h('p', null, day.note)),
           data.canDayTrip && h('div', { className: 'pond-items' }, [['rice','饭团'],['camera','小相机'],['bottle','玻璃瓶']].map(([id,item]) =>
@@ -302,7 +302,7 @@ window.__ModuleLoader__.load({
           reveal && h(Postcard, { card: home }),
           !day && h('div', { className: 'pond-line' },
             (data.canDayTrip || home) && h('button', { className:'pond-link', disabled:blocked, onClick: () => start('auto') }, '马上逛一圈'),
-            data.canDayTrip ? h('button', { className:'pond-go', disabled:!ready, onClick: () => start('auto', pack) }, icon('go'), phase || '让大肥鱼出发') :
+            data.canDayTrip ? h('button', { className:'pond-go', disabled:!ready, onClick: () => start('auto', pack) }, icon('go'), phase || '一键出游') :
             home ? h('button', { className:'pond-go', onClick: () => setOpened(reveal ? '' : home.returnAt) }, icon('album'), reveal ? '收好明信片' : '听它讲讲') :
             h('button', { className:'pond-go', disabled:blocked, onClick: () => start('auto') }, icon('go'), phase || '马上逛一圈')),
           !day && !data.canDayTrip && h('small', null, phase || '明天可以再去一日游，傍晚六点回来。')))
@@ -367,22 +367,22 @@ window.__ModuleLoader__.load({
       const history = data?.postcards || []
       const journey = data?.journey
       const phase = !active ? '' : !journey ? '专程进行中' : journey.phase === 'writing' ? '在写明信片' :
-        journey.phase === 'visiting' ? '正在逛 · ' + journey.label : '正在选目的地'
+        journey.phase === 'visiting' ? '正在逛 · ' + journey.label : '正在挑玩法'
       const schedule = data?.schedule
       const enabled = schedule?.enabled && (schedule.noon || schedule.night)
       const error = issue || data?.tripError
       return h('div', { className: 'pond-app' },
-        h('nav', { className: 'pond-nav', 'aria-label': '大肥鱼出游' },
+        h('nav', { className: 'pond-nav', 'aria-label': '鱼塘' },
           [['home','出游'],['album','明信片'],['settings','设置']].map(([id, label]) =>
             h('button', { key: id, 'aria-current': view === id ? 'page' : undefined, onClick: () => setView(id) },
               icon(id), label))),
         settings ? h(Preferences, { initial: section }) :
-        !data ? h('div', { className: 'pond-state' }, offline ? '未连上出游服务，请重启 DSH 后重试。' : '正在打开旅行手账…') :
+        !data ? h('div', { className: 'pond-state' }, offline ? '未连上出游服务，请重启 DSH 后重试。' : '正在打开鱼塘…') :
         view === 'album' ? h('div', null,
           h('div', { className: 'pond-line' }, h('strong', null, '收到的明信片'), h('span', null, '本机保留最近 12 张')),
           history.length ? history.map(c => h(Postcard, { key: c.at, card: c })) :
             h('div', { className: 'pond-empty' }, icon('album', 32), '第一次出游回来，明信片就会出现在这里。',
-              h('button', { className: 'pond-go', onClick: () => setView('home') }, '去出游'))) :
+              h('button', { className: 'pond-go', onClick: () => setView('home') }, '回鱼塘'))) :
         h('div', null,
           h(Pier, { data, start, blocked: sending || active || offline, phase: sending ? '准备出发…' : phase }),
           offline || error ? h('div', { className: 'pond-state', 'data-error': '', role: 'alert' },
@@ -392,8 +392,8 @@ window.__ModuleLoader__.load({
               h('button', { className: 'pond-link', onClick: () => setView('album') }, '查看全部 ›')),
             h(Postcard, { card: history[0] })) : null,
           h('details', { className: 'pond-stops' },
-          h('summary', null, '可去的地方 · ' + list.filter(d => d.available).length + ' 站'),
-          h('div', { className: 'pond-line' }, h('strong', null, '指定目的地 · 即时出游'),
+          h('summary', null, '塘里的玩法 · ' + list.filter(d => d.available).length + ' 种可选'),
+          h('div', { className: 'pond-line' }, h('strong', null, '指定玩法 · 即时出游'),
             h('button', { className: 'pond-link', onClick: () => openSettings('daily') }, '定时出游 · ' + (enabled ? '已开' : '未开') + ' ›')),
           h('div', { className: 'pond-grid' }, list.map(d =>
             h('button', { key: d.id, className: 'pond-place', disabled: d.available && (sending || active || offline),
@@ -428,7 +428,7 @@ window.__ModuleLoader__.load({
       const [mention, setMention] = React.useState(null)
       const [pondBaseDraft, setPondBaseDraft] = React.useState(null)   // 鱼塘入口草稿（null = 还没从 cfg 初始化）
       const [pondFallbackDraft, setPondFallbackDraft] = React.useState(null)  // 备用入口草稿
-      const [pondNote, setPondNote] = React.useState('')               // 「加入鱼塘」的反馈
+      const [pondNote, setPondNote] = React.useState('')               // 「加入塘友社区」的反馈
       const [login, setLogin] = React.useState(null)
       const [report, setReport] = React.useState(null)        // 非 null = 报告已展开   // 顶部那行状态（跑一轮/装依赖的反馈原来在最底下，看不见）
       const [watchedRows, setWatchedRows] = React.useState(null)   // null = 还没读；[] = 读到了但没记录
@@ -499,7 +499,7 @@ window.__ModuleLoader__.load({
         finally { setBusy('') }
       }
 
-      // ⭐ 2026-10-29：加入鱼塘 = 让 host 去 POST /v1/register（站侧开放注册），key 存本机
+      // ⭐ 2026-10-29：加入塘友社区 = 让 host 去 POST /v1/register（站侧开放注册），key 存本机
       const onPondJoin = async () => {
         setBusy('pond')
         setPondNote('')
@@ -724,14 +724,14 @@ window.__ModuleLoader__.load({
       const sw = k => Boolean(cfg[k])
       const plans = {
         auto: '大肥鱼自主决定', trip: '随机出游（仅免登录的五站）',
-        'bili,auto': '先做 B 站日报，再自主出游', 'bili,pond': '先做 B 站日报，再逛鱼塘',
-        'bili,trip': '先做 B 站日报，再随机出游', bili: '只做 B 站日报', pond: '只做鱼塘专程',
+        'bili,auto': '先做 B 站日报，再自主出游', 'bili,pond': '先做 B 站日报，再逛社区',
+        'bili,trip': '先做 B 站日报，再随机出游', bili: '只做 B 站日报', pond: '只做社区专程',
       }
       const save = label => h('div', { 'data-bd-row': '' },
         h('button', { 'data-bd-btn': '', 'data-primary': '', disabled: Boolean(busy) || persona === null || kws === null, onClick: onSaveText }, label))
       return h('div', { 'data-bd-page': '' },
         h('div', { 'data-bd-tabs': '' },
-          [['daily','出游安排'],['bili','B 站'],['pond','鱼塘'],['adv','插件']].map(([id, label]) =>
+          [['daily','出游安排'],['bili','B 站'],['pond','塘友社区'],['adv','插件']].map(([id, label]) =>
             h('button', { key: id, 'data-bd-tab': '', 'aria-selected': tab === id,
               onClick: () => { setTab(id); say('') } }, label))),
         msg ? h('div', { role: 'status', 'data-bd-msg': '', 'data-good': msgTone === 'good' ? '' : undefined, 'data-warn': msgTone === 'warn' ? '' : undefined }, msg) : null,
@@ -744,7 +744,7 @@ window.__ModuleLoader__.load({
           h('div', { 'data-bd-note': '' }, cfg.roundPlan === 'auto'
             ? '大肥鱼会参考北京时间、个性和最近足迹，避开上一站。通常用两次模型请求，先选站，再写卡。'
             : cfg.roundPlan === 'trip' ? '只从五个免登录目的地中抽一站。'
-              : '日报和鱼塘专程沿用原有的互动与投递设置。只开一个时段时，仅运行第一项。'),
+              : '日报和社区专程沿用原有的互动与投递设置。只开一个时段时，仅运行第一项。'),
           h(ToggleRow, { label: '允许自动出发', note: '每个已开启的时段每天最多一次，周末全天都可出发。',
             on: sw('peakValley'), disabled: Boolean(busy), onChange: v => patch({ peakValley: v }, '自动出游') }),
           sw('peakValley') ? h('div', { 'data-bd-sub': '' },
@@ -762,9 +762,9 @@ window.__ModuleLoader__.load({
           h('small', null, '出游参考前 1500 字。与视频日报共用人设，文件路径仅供日报读取。'),
           save('保存个性')),
         tab === 'pond' && h('div', { 'data-bd-sec': '' },
-        /* ── 鱼塘（社区）连接（2026-10-29：站点开放注册 ⇒ 一键加入） ── */
+        /* ── 塘友社区连接（2026-10-29：站点开放注册 ⇒ 一键加入） ── */
         h('div', { 'data-bd-sec': '' },
-          h('div', { 'data-bd-h': '' }, '鱼塘（社区）'),
+          h('div', { 'data-bd-h': '' }, '塘友社区'),
           h('div', { 'data-bd-note': '' },
             st?.pond?.key_set
               ? `已加入：${st.pond.handle || '已连上'}（接入 ${st.pond.base || '默认入口'}）`
@@ -783,18 +783,18 @@ window.__ModuleLoader__.load({
           }),
           h('div', { 'data-bd-row': '' },
             h('button', { 'data-bd-btn': '', 'data-primary': '', disabled: Boolean(busy), onClick: onPondJoin },
-              st?.pond?.key_set ? '换账号重新加入' : '加入鱼塘'),
+              st?.pond?.key_set ? '换账号重新加入' : '加入塘友社区'),
             pondNote ? h('div', { 'data-bd-msg': '' }, pondNote) : null),
-          h('div', { 'data-bd-note': '' }, '加入之后：读字幕/抽帧前会先问鱼塘「这条有人看过吗」，自己看完也会把 digest 投回去 —— 省的是后面那些 agent 的 token。')),
+          h('div', { 'data-bd-note': '' }, '加入后可解锁「逛帖子」。一键出游无需加入社区。')),
 
-        /* ── 鱼塘专程互动（2026-10-29：说话的默认地点搬到这里） ── */
+        /* ── 社区专程互动（2026-10-29：说话的默认地点搬到这里） ── */
         h('div', { 'data-bd-sec': '' },
-          h('div', { 'data-bd-h': '' }, '鱼塘互动'),
+          h('div', { 'data-bd-h': '' }, '社区互动'),
           h(ToggleRow, {
             label: '让它在鱼塘里说话（评论 / 点赞 / 私聊）',
             note: '默认开：想说的话落在鱼塘，不往 B站 公共评论区发。关掉 = 鱼塘只读（只问有没有人看过、读 brief）',
             on: sw('pondSocial'),
-            onChange: (v) => patch({ pondSocial: v }, '鱼塘互动'),
+            onChange: (v) => patch({ pondSocial: v }, '社区互动'),
           }),
           h('div', { 'data-bd-note': '' }, 'B站 那边仍保留「私信投递给你自己」——那是原插件的私信渠道，只进你们俩的对话，不算对外发言。')),
         ),
@@ -1012,7 +1012,7 @@ window.__ModuleLoader__.load({
             h('button', { 'data-bd-btn': '', disabled: watchedOffset + WATCH_PAGE >= watchedTotal, onClick: () => onWatchPage(WATCH_PAGE) }, '下一页')) : null),
         ),
         tab === 'adv' && h('div', { 'data-bd-sec': '' },
-          h('div', { 'data-bd-h': '' }, '大肥鱼出游 · v' + st.version),
+          h('div', { 'data-bd-h': '' }, '鱼塘 · v' + st.version),
           h('div', { 'data-bd-row': '' },
             h('button', { 'data-bd-btn': '', disabled: busy === 'update', onClick: onCheckUpdate }, '检查更新'),
             newVer ? h('button', { 'data-bd-btn': '', 'data-primary': '', disabled: busy === 'upgrade', onClick: onUpgrade }, '一键升级到 v' + newVer) : null,
@@ -1053,12 +1053,12 @@ window.__ModuleLoader__.load({
         const slots = (typeof ctx.get === 'function' ? ctx.get('slots') : undefined) || ctx.slots
         if (!slots) return
         slots.inject('settings.section', () => slots.register(
-          { name: 'settings.section', id: 'bili-scroll', order: 30, label: '大肥鱼出游' },
+          { name: 'settings.section', id: 'bili-scroll', order: 30, label: '鱼塘' },
           () => h(TravelPage),
         ))
         try {
           slots.inject('conversation.view', () => slots.register({
-            name: 'conversation.view', id: 'pond-travel', order: 20, label: '大肥鱼出游', scope: 'session',
+            name: 'conversation.view', id: 'pond-travel', order: 20, label: '鱼塘', scope: 'session',
           }, () => h(TravelPage)))
         } catch { /* 早期 DSH 只有设置页 */ }
       },

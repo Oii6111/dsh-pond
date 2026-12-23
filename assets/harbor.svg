@@ -3,9 +3,9 @@
 :root{--sky:#88d3eb;--low:#ffeecc;--water:#58c5ca;--deep:#278aa8;--shade:transparent;--sun:#fff7cb;--lit:#da8550;--glow:0;--cloud:#fffdf3;--land:#86bdb1;--bright:1}
 :root:has(#day:target){--sky:#6dbdeb;--low:#dcf5e6;--water:#4bc6cb;--land:#78b7ad}
 :root:has(#eve:target){--sky:#6463a0;--low:#ffb47f;--water:#c68b9c;--deep:#445b92;--shade:#4a396236;--sun:#ffedab;--lit:#ffec88;--glow:1;--cloud:#fbdabb;--land:#897e9c;--bright:.86}
-#wake,#letter,.night{display:none}
-#day:target ~ #boat{transform:translate(-110px,7px)}
-#day:target ~ #boat #wake,#day:target ~ #letter,#eve:target ~ .night,#eve:target ~ #cabin .night{display:inline}
+#letter,.night{display:none}
+
+#day:target ~ #letter,#eve:target ~ .night,#eve:target ~ #cabin .night{display:inline}
 #eve:target ~ #sun{transform:translate(44px,73px)}
 #day:target ~ #sun{transform:translate(-42px,-40px)}
 #eve:target ~ #cabin{fill:#314669}
@@ -26,7 +26,8 @@
  <g id="bush"><g fill="#206663"><use href="#leaf" transform="rotate(65) scale(1.2)"/><use href="#leaf" transform="rotate(-60) scale(1.5)"/><use href="#leaf" transform="rotate(12) scale(1.7)"/></g>
  <g fill="#459278"><use href="#leaf" transform="rotate(-26) scale(1.5)"/><use href="#leaf" transform="rotate(44) scale(1.25)"/></g>
  <g fill="#83bd78"><use href="#leaf" transform="rotate(-48) scale(.8)"/><use href="#leaf" transform="rotate(17) scale(1.1)"/></g></g>
- <g id="pillar"><path d="M-13 0h26v72h-26Z" fill="#995939"/><path d="M-10 0H3v70H-10Z" fill="#c47c51"/><ellipse rx="14" ry="5" fill="#ffd095"/><path d="M-14 12q14 5 28 0m-28 6q14 5 28 0" stroke="#fde1ae" stroke-width="5" fill="none"/></g>
+<g id="pad"><ellipse cy="4" rx="40" ry="11" fill="#144e62" opacity=".35"/><path d="M0 0L26 8A40 11 0 1 1 38 3Z" fill="#80ba60"/><path d="M-32 -4Q-6 -13 22 -7" stroke="#c0df86" stroke-width="2" fill="none"/></g>
+<g id="lotus"><use href="#pad"/><path fill="#f692a7" d="M0 -3Q-18-3-22-22Q-10-22 0-12Q12-23 22-22Q19-3 0-3"/><path fill="#ffd6db" d="M0-3Q-17-16 0-36Q17-16 0-3"/><path fill="#fff3de" d="M0-3Q-19-1-23-14Q-8-13 0-6Q8-13 23-14Q18-1 0-3"/></g>
 </defs>
 <path fill="url(#sky)" d="M0 0H720V191H0Z"/>
 <g id="sun" fill="var(--sun)"><circle cx="535" cy="70" r="68" opacity=".13"/><circle cx="535" cy="70" r="47" opacity=".24"/><circle cx="535" cy="70" r="32"/></g>
@@ -38,30 +39,19 @@
 <path fill="url(#light)" opacity=".68" d="M535 179H604L575 183H632L552 190H613L589 194L646 199L538 201L600 205L520 212H641L582 222L629 228L476 234H685L634 306H464L535 247L465 219L562 205L486 196L562 189L500 185Z"/>
 <path fill="#4e8981" d="M602 188Q632 169 653 172Q657 149 679 153Q691 130 720 131V190Z"/>
 <path fill="#407873" d="M0 123Q29 118 38 142Q60 138 67 161Q119 145 142 175L215 197H0Z"/>
-<g id="cabin" fill="#fff2d8">
- <path d="M51 174v-22l17-17 21 17v22ZM99 175l8-68h23l9 68Z"/>
+<g id="cabin" fill="#fff2d8"><path d="M51 174v-22l17-17 21 17v22Z"/><path fill="#387968" d="M118 170Q72 164 99 127Q116 76 139 130Q165 168 118 170"/><path stroke="#584d45" stroke-width="5" d="M119 141v39"/>
+
  <path d="M45 154l22-23h25l18 23H85l-17-16-14 16Z" fill="#bf6351"/>
- <path fill="#d86d53" d="M105 122h27l2 15h-31ZM101 152h35l2 15h-39Z"/>
- <path fill="#375665" d="M101 111v-5h35v5ZM104 91l14-12 15 12ZM114 145v-5h7v5ZM111 121v-6h6v6Z"/>
- <path fill="var(--lit)" d="M107 92h23v14h-23ZM61 155h10v12H61Z"/>
- <path stroke="#3d5c68" stroke-width="3" d="M108 91v15m11-15v15m10-15v15m-11-26v-7"/>
- <path fill="url(#light)" class="night" d="M129 96l166-41v80L129 102Z" opacity=".42"/>
+<path fill="var(--lit)" d="M61 155h10v12H61Z"/>
 </g>
 <path fill="#5c9290" d="M0 171Q24 145 49 172Q101 164 139 172Q161 143 193 184L232 201H0Z"/>
 <path fill="#3b706f" d="M0 183l47-11 47 8 21 14 51-12 30 13 27 7H0Z"/>
 <g id="tide" fill="none" stroke="#fbffdf" stroke-width="3" stroke-linecap="round" opacity=".62"><path d="M-18 204H113m17 0h49m23 0h39m19-19h63m64 12h42m-367 24h68m-27 5h53m48 6h37m252-32h20m104 1h79m-38 8h68M9 270h53m8 0h41m-54 18h88m30-20h21m191-36h67m-10 31h37m-58 8h19m213-30h73"/><path stroke-width="6" opacity=".5" d="M18 247h38m8 0h16m48 49h65m200-12h70m83-63h35m-367 26h134"/></g>
-<g id="boat">
- <path id="wake" fill="#fff9d7" opacity=".68" d="M497 217l88 10-140-3 52-2-80-5Z"/>
- <path d="M430 206h70l-11 12h-43Z" fill="#995449"/><path stroke="#735449" stroke-width="3" d="M468 205v-54"/>
- <path d="M463 155v46h-36Z" fill="#fffcde"/><path d="M474 161l25 40h-25Z" fill="#f48d64"/>
- <path d="M465 146l-19 6 19 5Z" fill="#de6244"/>
-</g>
-<path d="M-30 260Q56 319 152 292M158 291Q397 365 531 286Q624 300 758 219" stroke="#f4d298" stroke-width="7" fill="none"/>
-<use href="#pillar" x="155" y="274"/><use href="#pillar" x="526" y="267"/><use href="#pillar" x="703" y="229"/>
-<path fill="#edb378" d="M0 350L720 286V416H0Z"/>
-<path stroke="#ffe0a4" stroke-width="6" d="M0 350L720 286"/>
-<path stroke="#bd784e" stroke-width="3" fill="none" d="M0 385L720 317M98 417L720 351M434 417L720 388M80 344l-39 36m214-52-10 32m152-45 14 32m174-47 46 25M151 373l-38 42m201-59 3 39m172-56 34 32m159-51 67 33m-484 46-2 21m179-40 18 39m132-56 55 45"/>
-<path stroke="#ffdb9f" stroke-width="4" stroke-linecap="round" d="M115 352l74-6m-47 14 31-3m227 51 29-3m55-41 23-2m-76-9 28-3m180 33 53-5"/>
+<use href="#lotus" transform="translate(461 222) scale(.94)"/><use href="#pad" transform="translate(500 239) scale(.62)"/>
+<use href="#lotus" transform="translate(93 273) scale(1.16)"/><use href="#pad" transform="translate(157 283) scale(.77)"/>
+<use href="#pad" transform="translate(44 288) scale(.61)"/><use href="#pad" transform="translate(679 247) scale(.84)"/>
+<path d="M0 343Q95 309 209 357T432 364Q550 308 720 314V416H0Z" fill="#86bd76"/><path d="M0 351Q100 326 209 365T432 372Q550 316 720 322V416H0Z" fill="#529a74"/>
+<use href="#lotus" transform="translate(472 326) scale(.82)"/><use href="#pad" transform="translate(176 327) scale(1.2)"/>
 <g transform="translate(595 267)">
 <ellipse rx="59" ry="9" cy="91" fill="#925533" opacity=".4"/>
 <path d="M-10 0H10V91H-10Z" fill="#88533b"/><path d="M-9 17V88H-3V17Z" fill="#c4885e"/>
