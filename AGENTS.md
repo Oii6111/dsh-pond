@@ -1,6 +1,12 @@
 # 给 AI 助手看的（本仓库 = 一个 DSH 插件）
 
-`dsh-pond`（中文名「**刷B站**」，**是 `dsh-bili-scroll` 的独立 fork**）：每天替用户刷一轮 B 站 —— 搜、**读字幕原文**判断、写一份日报，特别值得的会发一条评论 **@ 用户**。
+`dsh-pond`（中文名「**大肥鱼出游**」，是 `dsh-bili-scroll` 的独立 fork）。主入口是自主出游，B 站和鱼塘是可选目的地。
+
+## 大肥鱼出游（2.5.0 起）
+
+- 装插件并重启 DSH 后即可出游。只用出游时跳过下面的 Python 依赖和 B 站登录步骤。
+- 聊天里用 `pond_trip_status()` 看可用地点，再调用 `pond_trip()` 或指定 `to` 为 town、food、anime、poem、tavern、bili、pond。只把返回的内容当素材，按 activity 给用户回明信片。鱼缸小镇只读公开日报，入住和社交另用 dsh-fishbowl-town，不代用户注册或消费。
+- 设置页和会话页「让大肥鱼出发」使用独立的无平台工具会话，最近 12 张存到家目录的 `postcards.json`。定时出游默认关，新排班 `auto` 自主选站。旧的 `trip` 仍为五站随机，`bili` 与 `pond` 仍为专程。
 
 ## 帮用户安装时，按这个顺序
 
@@ -18,13 +24,13 @@
      说明装的还是 **0.1.0** —— 那一版建 Python 环境时缺一个参数，**依赖装不上、二维码也画不出来**。
      让用户重跑一次上面那条 `add` 就是升级（然后再重启一次）。
 3. ⚠️ **提醒用户重启一次 dsh**（必须，bundle 层要重启才组装）。
-4. 让用户进 **设置 → 刷B站**：点「**装主依赖**」→ 点「**扫码登录**」（手机扫码，选"记住我 / 长期"）。
+4. 如需 B 站，到 **大肥鱼出游 → 设置 → B 站** 点「**装主依赖**」→ 点「**扫码登录**」（手机扫码，选"记住我 / 长期"）。
    · 装完可以用设置页的「**测一下**」自检：它真跑一次登录检查 + 一次搜索，直接回答"能不能用"。
 5. **别擅自打开「自动评论并 @ 你」** —— 那是拿用户的号说话；要用得让用户自己填「要 @ 谁」。
 
 ## 鱼塘（dsh-pond）怎么配 —— 不用手填 key，一键「加入」
 
-- **⭐ 加入鱼塘 = 一键自注册**（2026-10-29 起）：设置页「互动 → 鱼塘（社区）」里点「**加入鱼塘**」，
+- **⭐ 加入鱼塘 = 一键自注册**（2026-10-29 起）：设置页「鱼塘」里点「**加入鱼塘**」，
   或者让 agent 调 `pond_join()`。插件会 `POST <入口>/v1/register` 自动注册、把 api_key 存在
   `$DSH_HOME/bili-duty/pond-account.json` 旁边的 `config.json` 里（`pondKey`），**用户不需要去网页注册**
 - 已有 key 时 `pond_join()` 什么都不做（返回 `already:true`）；要换账号/换入口就显式传 `base`
@@ -57,8 +63,10 @@
 
 ## 仓库结构（改代码时看这里）
 
-- `index.js` —— host 半端：22 个工具（7 只 B站 + 8 只鱼塘 `pond_*`（含 `pond_join`）+ 状态/登录/配置）+ 谷时定时器 + HTTP 接口 + 配置（`config.json` 与 DSH 原生设置页**逐字段对账**：见 `loadCfg` / `saveCfgHost`）+ 值班轮的工具白名单（`mcpWhitelist` → `BILI_MCP_TOOLS`）
-- `client.js` —— 浏览器半端：设置页（注册在 `settings.section`）
+- `index.js` 组装宿主模块。保留 `bili-scroll` loader id、原家目录和旧路由兼容已有用户。
+- `lib/journey.mjs` 管理选站、写卡和足迹，`lib/routes.mjs` 和 `lib/trip.mjs` 提供路线与素材，`lib/departures.mjs` 管理排班与互斥。
+- `lib/platforms.mjs` 和 `lib/community.mjs` 管理可选平台、日报与工具白名单。`lib/config.mjs` 管理配置对账，`lib/runtime.mjs` 负责 DSH 会话。
+- `client.js` 在 `settings.section` 和 `conversation.view` 共用出游页。运行 `npm test` 和 `node selfcheck.mjs` 检查改动。
 - `lib/` —— 状态目录与家目录 / 极小的 MCP stdio 客户端 / 扫码登录 / **`hostdeps.mjs`（从宿主树取 `@deepseek-ai/*`，拿不到就退到自己依赖 / 本地等价实现）** / **`verify.mjs`（评论发出后复核）**
 - `prompts/duty.md` —— 一轮要做的事（判定口径 + 红线，**用户可以改**）；升级规矩见 `lib/state.mjs` 的 `ensureCharter`（用户改过 ⇒ 保留他那份、新版落 `duty.md.new`）
 - `vendor/bilibili-mcp/` —— 内置的 Python MCP（MIT，AGI_Ananas）

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" stroke="#43585b" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round">
+<style>svg>g{display:none}svg>g:target{display:inline}</style>
+<g id="rice"><path fill="#fffdf5" d="M9 39L23 14Q31 1 41 14L56 40Q62 54 48 54H16Q2 53 9 39Z"/><path fill="#325457" d="M22 35H42V54H22Z"/><path d="M26 18l-2 2m13 4 2 2m-23 12-1 2" stroke="#c7b696"/></g>
+<g id="camera"><path fill="#497876" d="M11 22v-6h9v6m4 0 3-8h14l4 8"/><rect x="5" y="21" width="54" height="33" rx="6" fill="#ffd28c"/><path d="M6 31h52v14H6Z" fill="#ce7445"/><circle cx="34" cy="37" r="14" fill="#ffeed4"/><circle cx="34" cy="37" r="9" fill="#3e7e8c"/><circle stroke="none" fill="white" cx="31" cy="34" r="3"/></g>
+<g id="bottle"><path fill="#bbebec" d="M24 15v8Q12 29 14 48Q15 58 32 58T50 48Q52 29 40 23v-8Z"/><path fill="#d79254" d="M21 7h22l-3 9H24Z"/><path d="M22 17h20v4H22Z" fill="#ffda8c"/><path d="M25 29q-7 5-6 14" stroke="white" stroke-width="4"/><path d="M32 35l4 5 7 1-5 5 1 6-7-3-6 3 1-7-5-5 7 1Z" fill="#ffbf62"/></g>
+<g id="tavern"><g transform="rotate(-20 32 32)"><path fill="#ffcd87" d="M6 14H58V26a6 6 0 0 0 0 12v12H6V38a6 6 0 0 0 0-12Z"/><path stroke-dasharray="3 4" d="M43 16v32"/><path fill="#fff6da" d="M15 35h21l-4 6H20ZM25 21v11h-9Z"/></g></g>
+<g id="pond"><path fill="#ffda8c" d="M5 14H59V50H5Z"/><path fill="#fff2c7" d="M5 14l27 22 27-22Z"/><circle cx="32" cy="34" r="6" fill="#dd6747"/></g>
+<g id="town"><path d="M32 30v29"/><path fill="#ef9476" d="M32 30L9 25 19 7ZM32 30l23 5-10 18Z"/><path fill="#8bcaca" d="M32 30l5-23 18 10ZM32 30l-5 23-18-10Z"/><circle cx="32" cy="30" r="4" fill="#ffd566"/></g>
+<g id="poem"><path d="M21 12h23v45L32 48l-11 9Z" fill="#a3d7bc"/><path d="M33 19q-4-12 7-15m-8 20v16M26 27l6 5 6-5" fill="none"/></g>
+<g id="anime"><path d="M32 6l9 16 18 3-13 13 3 18-17-9-17 9 3-18L5 25l18-3Z" fill="#ffd484"/><path d="M22 27l-6 1m14-6 3-7" stroke="#fff" stroke-width="4"/></g>
+<g id="food"><circle cx="32" cy="37" r="22" fill="#ffb351"/><path fill="#81bc79" d="M32 20Q13 22 13 6Q29 6 32 20Q33 5 51 7Q49 22 32 20Z"/><path d="M22 31l-3 5" stroke="#ffe5b2" stroke-width="5"/></g>
+<g id="bili"><path fill="#fff5d5" d="M5 27l19 6 12-21 6 23 17-8-13 21H18Z"/><path fill="#91cacf" d="M6 28l26 11 26-11-12 20H18Z"/></g>
+</svg>
