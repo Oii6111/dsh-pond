@@ -6,17 +6,17 @@
 
 ## 安装
 
-从 GitHub 安装 **v2.8.0**，安装后重启 DSH。按实际使用的版本选一条。
+在 DSH 的插件页添加 `dsh-pond`，安装后重启 DSH。也可以按实际使用的版本选择一条命令。
 
 ```bash
 # 桌面版
-dsh plugin --profile desktop add "github:Oii6111/dsh-pond#v2.8.0"
+dsh plugin --profile desktop add dsh-pond
 
 # 网页版
-dsh plugin --profile web add "github:Oii6111/dsh-pond#v2.8.0"
+dsh plugin --profile web add dsh-pond
 ```
 
-命令行环境需 DSH ≥ `0.1.7-rc.1`、Node.js ≥ 22 和 Git。npm 版的进度可查看 [dsh-pond 版本列表](https://www.npmjs.com/package/dsh-pond?activeTab=versions)。
+命令行环境需 DSH ≥ `0.1.7-rc.1` 和 Node.js ≥ 22。也可将命令末尾的 `dsh-pond` 换成 `"github:Oii6111/dsh-pond#v2.8.0"` 从 GitHub 安装，此方式还需要 Git。[npm 版本列表](https://www.npmjs.com/package/dsh-pond?activeTab=versions)
 
 ## 带大肥鱼出游
 
