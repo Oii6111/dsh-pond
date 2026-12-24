@@ -15,7 +15,7 @@ test('随机出游不连续抽同一站，离线时每一站都有内容', async
     assert.ok(card.title)
     assert.match(card.url, /^https:\/\//)
     assert.notEqual((await drawTrip('random', id, offline)).id, id)
-    assert.equal(Boolean(card.local), ['food', 'anime', 'town'].includes(id))
+    assert.equal(Boolean(card.local), ['food','anime','town','book','comedy','museum','radio','nature','race','expo'].includes(id))
     assert.ok(tripPrompt(card, '小鱼').includes(card.title))
   }
   await assert.rejects(drawTrip('__proto__'), /未知/)
@@ -56,13 +56,14 @@ test('通过设置页出游和排班，独立于 B 站工具、配额和日报',
   ].join('\n'))
   const cleanups = []
   const handlers = new Map()
-  let tick
+  let tick, advanceDay
   t.after(() => {
     for (const fn of cleanups.reverse()) fn()
     rmSync(home, { recursive: true, force: true })
   })
   const timer = t.mock.method(global, 'setInterval', (cb, ms) => {
     if (ms === 60000 && !tick) tick = cb
+    if (ms === 30_000) advanceDay = cb
     return { unref() {} }
   })
   apply({
@@ -75,7 +76,7 @@ test('通过设置页出游和排班，独立于 B 站工具、配额和日报',
   timer.mock.restore()
   async function request(path, body, prefix = '/api/pond') {
     const req = Object.assign(Readable.from([JSON.stringify(body || {})]), {
-      url: prefix + '/' + path, headers: { host: 'localhost' }, method: body ? 'POST' : 'GET',
+      url: prefix + '/' + path, headers: { host: 'localhost', 'content-type': 'application/json' }, method: body ? 'POST' : 'GET',
     })
     let result
     await handlers.get(prefix)(req, { writeHead() {}, end(raw) { result = JSON.parse(raw) } })
@@ -90,8 +91,23 @@ test('通过设置页出游和排班，独立于 B 站工具、配额和日报',
     assert.fail('等待明信片超时')
   }
   const homePage = await request('home')
-  assert.equal(homePage.destinations.length, 7)
-  assert.equal(homePage.destinations.filter(d => d.available).length, 5)
+  assert.equal(homePage.destinations.length, 20)
+  assert.equal(homePage.destinations.filter(d => d.available).length, 17)
+  const tavern = homePage.destinations.find(d => d.id === 'tavern')
+  assert.equal(tavern.available, false)
+  assert.equal(tavern.plugin, 'tavern')
+  assert.deepEqual(homePage.plugins.map(p => p.id).sort(), ['tavern', 'town'])
+  for (const { id, canInstall } of homePage.plugins) {
+    assert.equal(canInstall, false)
+    assert.equal((await request('plugins/install', { id, confirm: true })).ok, false)
+  }
+  assert.match((await request('plugins/install', { id: '__proto__', confirm: true })).error, /未知/)
+  const unsupportedBatch = await request('plugins/install-all', { confirm: true })
+  assert.equal(unsupportedBatch.ok, false)
+  assert.deepEqual(unsupportedBatch.results.map(r => r.status), ['unsupported', 'unsupported'])
+  assert.equal((await request('plugins/install-all', { confirm: false })).ok, false)
+  assert.match((await request('trip', { to: 'tavern' })).error, /酒馆启动器/)
+  assert.equal((await request('tavern/install', { confirm: true })).ok, false)
   assert.equal(homePage.config, undefined)
   assert.equal(homePage.home, undefined)
   const initial = await request('status', undefined, '/api/bili-duty')
@@ -130,8 +146,108 @@ test('通过设置页出游和排班，独立于 B 站工具、配额和日报',
   assert.equal(away.postcard.at,scheduled.postcard.at)
   assert.equal((await request('trip',{ to:'auto' })).started,false)
   t.mock.timers.setTime(+new Date(2026, 11, 23, 18))
+  advanceDay()
+  await done()
   const back = await request('home')
   assert.equal(back.traveling,false)
   assert.ok(back.postcard.gift)
   assert.equal(back.postcard.returnAt,day.journey.returnAt)
+  assert.equal(back.postcard.moments.length,7)
+})
+
+test('出游单独选择服务商，保存、测试、写卡与恢复默认', async t => {
+  let enabled = true, fail = false, lookups = 0
+  const calls = []
+  const services = {
+    agentDefaultModel: { currentSelection: () => ({ provider: 'default', model: 'chat' }) },
+    llm: {
+      listProviders: () => [{ id:'default' }, ...(enabled ? [{ id:'custom', name:'自选', key:'private' }] : [])],
+      async listModels(provider) {
+        lookups++
+        assert.equal(provider, 'custom')
+        return [{ id:'small', name:'小模型', token:'private' }]
+      },
+      async *stream(req) {
+        calls.push(req)
+        yield { type:'block-end', index:0, block:{ type:'thinking', text:'private' } }
+        yield { type:'text-delta', index:1, text:'收到' }
+        yield { type:'block-end', index:1, block:{ type:'text', text:'收到啦' } }
+        yield { type:'finish', reason: fail ? { kind:'error', failure:{ status:401, message:'private' } } : { kind:'stop' } }
+      },
+    },
+  }
+  const home = mkdtempSync(join(tmpdir(), 'pond-trip-'))
+  const dir = join(home, 'bili-duty')
+  const cleanups = []
+  const handlers = new Map()
+  mkdirSync(dir)
+  writeFileSync(join(dir, "config.json"), JSON.stringify({ autoUpdate:false, dmWatch:false }))
+  t.after(() => {
+    for (const fn of cleanups.reverse()) fn()
+    rmSync(home, { recursive: true, force: true })
+  })
+  const timer = t.mock.method(global, 'setInterval', () => {
+    return { unref() {} }
+  })
+  apply({
+    get: key => key === 'dshHomePath' ? (...parts) => join(home, ...parts) : services[key],
+    logger: { info() {}, warn() {} },
+    tools: { register() {} }, settings: { register() {} },
+    effect(fn) { const dispose = fn(); if (typeof dispose === 'function') cleanups.push(dispose) },
+    webServer: { register(spec) { handlers.set(spec.path, spec.handler) } },
+  }, {})
+  timer.mock.restore()
+  async function request(path, body, prefix = '/api/pond') {
+    const req = Object.assign(Readable.from([JSON.stringify(body || {})]), {
+      url: prefix + '/' + path, headers: { host: 'localhost' }, method: body ? 'POST' : 'GET',
+    })
+    let result
+    await handlers.get(prefix)(req, { writeHead() {}, end(raw) { result = JSON.parse(raw) } })
+    return result
+  }
+  const target = { provider:'custom', model:'small' }
+  assert.equal((await request('home')).writer.name, 'default / chat')
+  assert.doesNotMatch(JSON.stringify(await request('home')), /private/)
+  assert.equal((await request('writer', { provider:'fake', model:'bad' })).ok, false)
+  assert.equal(lookups, 0)
+  assert.deepEqual((await request('models?provider=custom')).models, [{ id:'small', name:'小模型' }])
+  assert.equal((await request('writer', { ...target, model:'fake' })).ok, false)
+  assert.equal((await request('writer', { ...target, secret:'private' })).ok, true)
+  assert.deepEqual(JSON.parse(readFileSync(join(dir,'postcard-model.json'))), target)
+  assert.equal(calls.length, 0)
+  fail = true
+  const failure = await request('test-postcard', {})
+  assert.match(failure.error, /授权/)
+  assert.doesNotMatch(failure.error, /private/)
+  fail = false
+  assert.equal((await request('test-postcard', { prompt:'private' })).ok, true)
+  assert.equal((await request('home')).postcards.length, 0)
+  assert.deepEqual(calls[1].tools, [])
+  assert.doesNotMatch(JSON.stringify(calls[1]), /private/)
+  assert.equal((await request('trip', { to:'poem' })).started, true)
+  for (let i=0; i<100 && (await request('home')).busy; i++) await wait(40)
+  assert.equal((await request('home')).postcard?.text, '收到啦')
+  assert.ok(calls.every(r => r.provider === 'custom' && r.model === 'small'))
+  enabled = false
+  assert.match((await request('test-postcard', {})).error, /服务商/)
+  assert.equal(calls.length, 3)
+  assert.equal((await request('writer', { provider:'', model:'' })).ok, true)
+  assert.equal((await request('test-postcard', {})).ok, true)
+  assert.equal(calls.at(-1).provider, 'default')
+})
+
+test('公开活动只用固定来源，展台标题与站外链接隔离', async () => {
+  const read = async url => {
+    if (url.endsWith('showstories.json')) return '[123]'
+    assert.equal(url,'https://hacker-news.firebaseio.com/v0/item/123.json')
+    return JSON.stringify({id:123,type:'story',title:'一件新作品',url:'https://example.org'})
+  }
+  const expo = await drawTrip('expo','',read)
+  assert.equal(expo.title,'一件新作品')
+  assert.equal(expo.url,'https://news.ycombinator.com/item?id=123')
+  const invalid = await drawTrip('expo','',async () => '["../../fake"]')
+  assert.equal(invalid.local,true)
+  const station = await drawTrip('radio','',async () => '[{"stationuuid":"../bad"}]')
+  assert.equal(station.local,true)
+  assert.equal(new Set(destinations.map(d=>d.id)).size,17)
 })

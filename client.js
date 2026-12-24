@@ -102,96 +102,190 @@ window.__ModuleLoader__.load({
 [data-bd-badge]{font-size:11px;padding:2px 7px;border-radius:6px;
   background:var(--dsw-alias-bg-layer-4,rgba(128,128,128,.14));color:var(--dsw-alias-label-secondary,#c9ccd1);}
     /* 页面随 DSH 栏宽变化，保留宿主字体与深浅色主题。 */
-    .pond-app{--ink:var(--dsw-alias-label-primary,inherit);--fade:var(--dsw-alias-label-secondary,#667486);--edge:color-mix(in srgb,currentColor 12%,transparent);--accent:#167d80;--wash:rgba(49,153,149,.09);box-sizing:border-box;container:tour / inline-size;max-width:780px;width:100%;min-width:0;margin:0 auto;padding:6px 2px 24px;color:var(--ink);font:inherit;font-size:14px;line-height:1.6;overflow-wrap:anywhere;}
+    .pond-app{--fade:var(--dsw-alias-label-secondary,color-mix(in srgb,currentColor 68%,#849293));--edge:color-mix(in srgb,currentColor 13%,transparent);--soft:color-mix(in srgb,currentColor 4%,transparent);--accent:color-mix(in srgb,#109d92 59%,currentColor);--wash:rgba(33,166,151,.10);--deep:#09746f;--pad:clamp(12px,3.8cqi,22px);box-sizing:border-box;container:tour / inline-size;max-width:760px;width:100%;min-width:0;margin:0 auto;padding:6px 2px 24px;color:var(--dsw-alias-label-primary,inherit);font:inherit;font-size:14px;line-height:1.6;overflow-wrap:anywhere;}
     .pond-app *{box-sizing:border-box;}
     .pond-app button,.pond-app select{cursor:pointer;font:inherit;color:inherit;}
-    .pond-app button{border:0;background:none;padding:0;}
+    .pond-app button{border:0;background:none;padding:0;transition:background .16s,border-color .16s,box-shadow .16s;}
     .pond-app button:disabled{opacity:.56;cursor:default;}
     .pond-app :focus-visible{outline:2px solid #2c9b99;outline-offset:2px;}
     .pond-app a{color:inherit;text-underline-offset:3px;}
-    .pond-nav,.pond-line,.pond-links,.pond-nav button,.pond-place,.pond-app .pond-go,.pond-tag,.pond-state{display:flex;align-items:center;gap:8px;}
-    .pond-nav{gap:22px;border-bottom:1px solid var(--edge);margin-bottom:18px;}
-    .pond-nav button{padding:8px 1px 11px;border-bottom:2px solid transparent;color:var(--fade);font-size:14px;}
-    .pond-nav button[aria-current]{border-color:#229a99;color:inherit;font-weight:650;}
-    .pond-nav button:last-child{margin-left:auto;}
-    .pond-hero{border:1px solid var(--edge);border-radius:20px;overflow:hidden;}
-    .pond-pier{position:relative;aspect-ratio:720/370;overflow:hidden;color:#234854;background:#c8eded;}
-    .pond-pier img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:bottom;}
-    .pond-pier img.pond-fish{width:34%;height:auto;inset:auto auto 6% 27%;filter:drop-shadow(1px 4px 3px #38356520);}
-    .pond-pier b,.pond-pier span{position:absolute;background:#fffdf3;padding:6px 12px;box-shadow:0 2px 3px #18496415;}
-    .pond-pier b{top:6%;left:4%;border-radius:18px;font-size:12px;}
-    .pond-pier span{left:48%;top:13%;max-width:49%;font-size:clamp(12px,2.8cqi,15px);border-radius:14px 14px 14px 2px;}
-    .pond-bag{padding:16px clamp(12px,4cqi,24px);display:grid;gap:12px;}
-    .pond-bag .pond-line{margin:0;gap:10px;}
-    .pond-bag .pond-items{display:flex;gap:8px;}
-    .pond-items button{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;border:1px solid var(--edge);border-radius:12px;flex:1;padding:8px 3px;font-size:13px;}
-    .pond-app .pond-sticker{width:42px;height:42px;}
-    .pond-app .pond-mail{position:absolute;top:46%;left:74%;width:20%;height:40%;border-radius:20px;}
-    .pond-app .pond-stops{margin-top:18px;}
-    .pond-items button[aria-pressed=true]{border-color:#278f88;background:var(--wash);box-shadow:inset 0 0 0 1px #278f88;}
-    .pond-bag .pond-state{margin:0;}
-    .pond-bag .pond-line .pond-go{margin-left:auto;border-radius:24px;}
-    .pond-bag .pond-post{margin:0;}
-    .pond-app .pond-go{padding:10px 19px;font-size:14px;font-weight:600;background:#106e76;color:white;border-radius:12px;box-shadow:0 3px 8px #18496420;gap:10px;}
-    .pond-app .pond-go:hover:not(:disabled){background:#075b63;}
+    .pond-app svg{flex:none;}
+    .pond-nav,.pond-brand,.pond-line,.pond-links,.pond-nav button,.pond-place,.pond-app .pond-go,.pond-app .pond-quick,.pond-state,.pond-when,.pond-actions,.pond-trail{display:flex;align-items:center;gap:8px;}
+    .pond-nav{gap:3px;margin:0 0 15px;}
+    .pond-brand{margin-right:auto;letter-spacing:.06em;font-size:20px;font-weight:700;}
+    .pond-brand svg{color:var(--accent);stroke-width:2.3;}
+    .pond-nav button{padding:8px 14px;color:var(--fade);font-size:14px;border-radius:11px;gap:6px;}
+    .pond-nav button:hover,.pond-app .pond-link:hover{background:var(--soft);color:inherit;}
+    .pond-nav button[aria-current],.pond-app .pond-filters button[aria-pressed=true]{background:var(--wash);color:var(--accent);font-weight:650;}
+    .pond-hero{border:1px solid var(--edge);border-radius:21px;overflow:hidden;box-shadow:0 5px 18px #173c4510;}
+    .pond-pier{position:relative;aspect-ratio:720/342;overflow:hidden;color:#214451;background:#c8eded;}
+    .pond-pier img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 66%;}
+    .pond-pier img.pond-fish{width:32%;height:auto;inset:auto auto 5% 28%;filter:drop-shadow(1px 4px 3px #38356520);}
+    .pond-pier b,.pond-pier span{position:absolute;background:#fffef6f5;padding:6px 13px;box-shadow:0 3px 9px #1849641a;}
+    .pond-pier b{display:flex;align-items:center;gap:7px;top:6%;left:3.5%;border-radius:18px;font-size:12px;font-weight:600;}
+    .pond-pier b:before,.pond-status[data-ready]:before{content:"";display:inline-block;width:7px;height:7px;background:#1faa84;border-radius:50%;}
+    .pond-pier span{left:48%;top:16%;max-width:49%;font-size:clamp(12px,2.8cqi,15px);border-radius:15px 15px 15px 3px;}
+    .pond-app .pond-mail{position:absolute;top:41%;left:74%;width:20%;height:44%;border-radius:20px;}
+    .pond-bag{padding:16px var(--pad) 19px;display:grid;gap:14px;}
     .pond-line{justify-content:space-between;flex-wrap:wrap;margin:21px 0 11px;}
-    .pond-line strong{font-size:15px;font-weight:650;}
-    .pond-line span,.pond-app small,.pond-hint{font-size:12px;color:var(--fade);}
-    .pond-app .pond-link{color:var(--fade);font-size:13px;}
-    .pond-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;}
-    .pond-app .pond-place{gap:12px;min-width:0;text-align:left;padding:13px;border:1px solid var(--edge);border-radius:14px;transition:background .15s;}
-    .pond-place:hover:not(:disabled),.pond-app .pond-link:hover{background:var(--wash);}
+    .pond-line strong,.pond-caption strong{font-size:15px;font-weight:650;}
+    .pond-caption{display:grid;min-width:0;gap:3px;}
+    .pond-line>span,.pond-app small,.pond-hint{font-size:12px;color:var(--fade);}
+    .pond-bag .pond-line,.pond-bag .pond-post,.pond-bag .pond-state{margin:0;}
+    .pond-bag .pond-caption strong,.pond-batch strong{font-size:17px;}
+    .pond-when{gap:5px;}
+    .pond-items{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+    .pond-items button{position:relative;display:flex;align-items:center;justify-content:center;gap:8px;border:1px solid var(--edge);border-radius:13px;padding:11px 4px;text-align:left;font-weight:600;}
+    .pond-items small{display:block;font-size:11px;font-weight:400;}
+    .pond-items button>svg{position:absolute;top:5px;right:5px;padding:2px;stroke-width:3;border-radius:50%;color:white;background:var(--deep);}
+    .pond-app .pond-sticker{width:42px;height:42px;}
+    .pond-items button[aria-pressed=true]{border-color:#22988d;background:var(--wash);box-shadow:inset 0 0 0 .5px #22988d;}
+    .pond-items button:hover:not(:disabled),.pond-place:hover:not(:disabled){border-color:#22988d;background:var(--wash);}
+    .pond-app .pond-go,.pond-app .pond-quick{justify-content:center;padding:10px 17px;font-size:14px;font-weight:600;background:var(--deep);color:white;border-radius:11px;line-height:1.6;}
+    .pond-app .pond-go:hover:not(:disabled){background:#005f5c;box-shadow:0 3px 10px #08655f26;}
+    .pond-app .pond-quick{background:var(--wash);color:var(--accent);}
+    .pond-app .pond-quick:hover:not(:disabled){background:rgba(31,157,146,.17);}
+    .pond-actions{gap:10px;}
+    .pond-actions .pond-go{flex:1.6;}
+    .pond-actions .pond-quick{flex:1;}
+    .pond-trail{gap:5px;color:var(--accent);}
+    .pond-trail .pond-sticker{width:28px;height:28px;}
+    .pond-trail i{height:6px;flex:1;border-radius:5px;background:var(--edge);}
+    .pond-trail i[data-done]{background:#23a392;}
+    .pond-app .pond-note{background:var(--wash);border:0;}
+    .pond-note p{margin:0;}
+    .pond-app .pond-link{color:var(--accent);font-size:13px;border-radius:7px;padding:4px 6px;}
+    .pond-filters{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px;}
+    .pond-app .pond-filters button{font-size:13px;color:var(--fade);padding:6px 10px;border-radius:16px;}
+    .pond-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:start;}
+    .pond-app .pond-place{gap:12px;min-width:0;text-align:left;padding:13px;border:1px solid var(--edge);border-radius:14px;align-self:stretch;}
     .pond-place b,.pond-place small{display:block;}
     .pond-place b{font-size:14px;font-weight:600;}
     .pond-place small{line-height:1.5;margin-top:2px;}
     .pond-mark{flex:none;display:grid;place-items:center;width:38px;height:38px;border-radius:12px;background:var(--tint);color:var(--color);}
     .pond-place>svg{margin-left:auto;color:var(--fade);}
-    .pond-app svg{flex:none;}
-    .pond-links{gap:14px;flex-wrap:wrap;line-height:1.6;color:var(--fade);margin:14px 0 0;font-size:12px;}
-    .pond-post{border:1px solid var(--edge);border-radius:16px;margin-bottom:12px;padding:16px 18px;}
-    .pond-post .pond-line{margin:0 0 8px;justify-content:flex-start;}
-    .pond-post time{margin-left:auto;font-size:12px;color:var(--fade);}
-    .pond-post h3{color:inherit;font-size:15px;margin:6px 0;}
-    .pond-post p{white-space:pre-line;line-height:1.85;margin:6px 0;}
+    .pond-links{gap:10px;flex-wrap:wrap;line-height:1.6;color:var(--fade);margin:14px 0 0;font-size:12px;}
+    .pond-post{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:16px;margin-bottom:14px;padding:20px var(--pad) 16px;background:linear-gradient(145deg,#b4eee11c,transparent 48%,#f9d69f14);}
+    .pond-post:before{content:"";position:absolute;inset:0 0 auto;height:4px;background:repeating-linear-gradient(-55deg,#48a89d 0 12px,transparent 12px 20px,#ed987c 20px 32px,transparent 32px 40px);opacity:.74;}
+    .pond-post .pond-line{margin:0 0 11px;justify-content:flex-start;}
+    .pond-post time{margin-left:auto;font-size:12px;color:var(--fade);font-variant-numeric:tabular-nums;}
+    .pond-post h3{color:inherit;font-size:16px;margin:8px 0;}
+    .pond-post p{white-space:pre-line;line-height:1.9;margin:6px 0 12px;}
     .pond-post footer{border-top:1px dashed var(--edge);padding-top:10px;margin:12px 0 0;}
+    .pond-post footer:empty{display:none;}
     .pond-post footer a{margin-left:auto;}
-    .pond-empty{display:grid;justify-items:center;gap:12px;padding:36px 16px;text-align:center;}
+    .pond-moments{list-style:none;padding:0;margin:0;display:grid;gap:11px;}
+    .pond-moments li{display:flex;align-items:baseline;gap:12px;font-size:13px;}
+    .pond-moments time{flex:none;margin:0;color:var(--accent);}
+    .pond-empty{display:grid;justify-items:center;gap:10px;padding:45px 16px;text-align:center;border:1px dashed var(--edge);border-radius:17px;background:var(--soft);}
+    .pond-empty .pond-sticker{width:72px;height:72px;transform:rotate(-9deg);}
+    .pond-empty strong{font-size:18px;}
+    .pond-empty .pond-go{margin-top:10px;}
     .pond-state{font-size:13px;margin:12px 0;padding:10px 14px;border-radius:10px;background:var(--wash);}
     .pond-state[data-error]{background:rgba(217,130,58,.12);}
-    .pond-app [data-bd-page]{max-width:none;gap:16px;}
-    .pond-app [data-bd-sec]{gap:12px;}
+    .pond-writer{margin:14px 0;padding:12px 16px;border:1px solid var(--edge);border-radius:14px;font-size:14px;overflow-wrap:anywhere;}
+    .pond-town fieldset{border:0;margin:14px 0;padding:0;display:grid;gap:14px;min-width:0;}
+    .pond-town input:not([type=checkbox]),.pond-town textarea{display:block;width:100%;margin-top:5px;padding:9px;background:var(--wash);border:1px solid var(--edge);border-radius:8px;color:inherit;font:inherit;}
+    .pond-town label{display:block;min-width:0;}
+
+    .pond-writer summary{cursor:pointer;font-weight:600;}
+    .pond-writer summary span,.pond-writer p{color:var(--fade);font-weight:400;font-size:13px;}
+    .pond-writer p{margin:8px 0;}
+    .pond-writer-fields{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));}
+    .pond-writer select{display:block;width:100%;margin-top:4px;padding:8px;border-radius:8px;border:1px solid var(--edge);background:var(--wash);text-overflow:ellipsis;}
+    .pond-writer option{color:CanvasText;background:Canvas;}
+    .pond-writer .pond-line{flex-wrap:wrap;margin:10px 0 0;}
+    .pond-grid .pond-writer{margin:0;}
+    .pond-app .pond-batch{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:var(--pad);background:linear-gradient(105deg,rgba(33,170,151,.15),rgba(33,170,151,.055));border-radius:16px;}
+    .pond-batch .pond-caption{flex:1 1 225px;}
+    .pond-batch>small{flex-basis:100%;}
+    .pond-addon{border:1px solid var(--edge);border-radius:15px;overflow:hidden;}
+    .pond-app .pond-addon-toggle{display:flex;align-items:center;gap:13px;width:100%;text-align:left;padding:15px var(--pad);}
+    .pond-addon-toggle .pond-mark{width:43px;height:43px;border-radius:13px;}
+    .pond-addon-toggle .pond-caption{flex:1;}
+    .pond-addon-toggle:hover,.pond-addon-toggle[aria-expanded="true"]{background:var(--soft);}
+    .pond-addon-toggle>svg{color:var(--fade);}
+    .pond-addon-toggle[aria-expanded="true"]>svg{transform:rotate(90deg);}
+    .pond-status{display:inline-flex;align-items:center;gap:5px;color:var(--fade);font-size:12px;}
+    .pond-status[data-ready]{color:var(--accent);}
+    .pond-addon-body{padding:var(--pad);border-top:1px solid var(--edge);}
+    .pond-addon-body>.pond-writer,.pond-grid .pond-writer>.pond-writer{padding:0;margin:0;border:none;}
+    .pond-addon-body>.pond-town{border-top:1px solid var(--edge);margin-top:18px;padding-top:16px;border-radius:0;}
+    .pond-app [data-bd-page]{max-width:none;gap:12px;padding:0;}
+    .pond-app [data-bd-sec]{gap:12px;min-width:0;}
+    .pond-app [data-bd-page]>[data-bd-sec]{border:1px solid var(--edge);border-radius:15px;padding:var(--pad);}
     .pond-app [data-bd-h]{font-size:15px;letter-spacing:0;color:inherit;}
+    .pond-app [data-bd-h]:not(:first-child){padding-top:16px;margin-top:6px;border-top:1px solid var(--edge);}
     .pond-app [data-bd-note],.pond-app [data-bd-msg]{font-size:12px;line-height:1.6;color:var(--fade);}
     .pond-app [data-bd-msg][data-warn]{color:inherit;background:rgba(217,130,58,.13);}
     .pond-app [data-bd-msg][data-good]{color:inherit;background:var(--wash);}
-    .pond-app [data-bd-badge]{color:var(--fade);}
+    .pond-app [data-bd-badge]{color:var(--fade);background:var(--soft);}
     .pond-app [data-bd-sw]:not([data-on]){background:color-mix(in srgb,currentColor 28%,transparent);}
-    .pond-app [data-bd-tabs]{flex-wrap:wrap;}
-    .pond-app [data-bd-tab]{padding:6px;white-space:nowrap;min-width:52px;}
-    .pond-app [data-bd-tab][aria-selected=true]{background:var(--wash);color:inherit;}
+    .pond-app [data-bd-tabs]{flex-wrap:wrap;background:var(--soft);border-radius:12px;margin-bottom:3px;}
+    .pond-app [data-bd-tab]{padding:7px;white-space:nowrap;min-width:60px;color:var(--fade);font-size:13px;}
+    .pond-app [data-bd-tab][aria-selected=true]{background:var(--wash);color:var(--accent);font-weight:650;box-shadow:none;}
     .pond-app [data-bd-btn]{padding:7px 12px;font-size:13px;border:1px solid var(--edge);}
     .pond-app [data-bd-btn]:hover:not(:disabled):not([data-primary]){background:var(--wash);}
-    .pond-app [data-bd-btn][data-primary],.pond-app [data-bd-sw][data-on]{background:#106e76;border-color:#106e76;color:white;}
-    .pond-app [data-bd-input]{font-size:13px;}
+    .pond-app [data-bd-btn][data-primary],.pond-app [data-bd-sw][data-on]{background:var(--deep);border-color:var(--deep);color:white;}
+    .pond-app [data-bd-input],.pond-writer select,.pond-town input:not([type=checkbox]),.pond-town textarea{font-size:13px;padding:9px 11px;border:1px solid var(--edge);background:var(--soft);border-radius:9px;}
     .pond-app [data-bd-input] option{color:CanvasText;background:Canvas;}
-    .pond-app details{border:1px solid var(--edge);border-radius:12px;padding:12px;}
-    .pond-app summary{font-size:14px;cursor:pointer;font-weight:600;}
+    .pond-app [data-bd-qr]{flex-wrap:wrap;}
+    .pond-app [data-bd-pre]{color:var(--fade);background:var(--soft);}
+    .pond-app details{border:1px solid var(--edge);border-radius:14px;padding:13px var(--pad);min-width:0;}
+    .pond-app details.pond-writer,.pond-app details.pond-stops{margin:12px 0 0;}
+    .pond-app [data-bd-page]>details.pond-writer,.pond-app .pond-grid details.pond-writer{margin:0;}
+    .pond-app .pond-grid details.pond-writer{padding:13px;}
+    .pond-app summary{display:flex;align-items:center;gap:9px;list-style:none;font-size:14px;cursor:pointer;font-weight:600;}
+    .pond-app summary::-webkit-details-marker{display:none;}
+    .pond-app summary:after{content:"";width:7px;height:7px;border-right:1.6px solid var(--fade);border-bottom:1.6px solid var(--fade);transform:rotate(-45deg);margin:0 3px 0 auto;flex:none;}
+    .pond-app details[open]>summary:after{transform:rotate(45deg);}
+    .pond-app summary>svg{color:var(--accent);}
+    .pond-app summary>small,.pond-app summary>span:not(.pond-mark){font-weight:400;font-size:12px;color:var(--fade);margin-left:4px;min-width:0;}
+    .pond-app summary>.pond-mark{color:var(--color);}
     .pond-app details[open]>summary{margin-bottom:14px;}
-    @container tour (max-width:500px){
+    .pond-app summary:hover{color:var(--accent);}
+    @container tour (max-width:530px){
       .pond-grid{grid-template-columns:1fr;gap:7px;}
       .pond-app .pond-place{padding:10px 12px;}
-      .pond-nav{gap:14px;}
-      .pond-pier{aspect-ratio:720/440;}
+      .pond-nav button{padding:7px 10px;}
+      .pond-pier{aspect-ratio:720/397;}
+      .pond-pier img.pond-fish{width:36%;left:26%;}
       .pond-pier b,.pond-pier span{padding:5px 9px;}
-      .pond-pier span{top:22%;}
-      .pond-app .pond-go{padding:9px 14px;font-size:13px;}
-      .pond-post{padding:13px;}
+      .pond-pier span{top:20%;}
+      .pond-app .pond-go,.pond-app .pond-quick{padding:10px 12px;font-size:13px;}
+      .pond-batch .pond-go{flex:auto;}
+      .pond-bag{gap:12px;padding-block:13px;}
+      .pond-items{gap:7px;}
+      .pond-items button{flex-direction:column;gap:3px;text-align:center;padding:7px 2px;font-size:13px;}
+      .pond-items .pond-sticker{width:35px;height:35px;}
+      .pond-items small{display:none;}
+      .pond-nav{margin-bottom:11px;}
+      .pond-app .pond-addon-toggle{gap:9px;}
+      .pond-addon-toggle .pond-mark{width:35px;height:35px;}
+      .pond-app .pond-addon-toggle .pond-caption{gap:2px;}
+      .pond-app .pond-writer>summary,.pond-app .pond-stops>summary{display:grid;grid-template-columns:auto 1fr auto;gap:1px 8px;}
+      .pond-app summary>small,.pond-app summary>span:not(.pond-mark){grid-area:2 / 2;margin:0;}
+      .pond-app summary:after{grid-area:1 / 3 / 3;}
     }
-    @container tour (max-width:310px){
-      .pond-nav button svg{display:none;}
-      .pond-items button{font-size:12px;flex-direction:column;}
+    @container tour (max-width:380px){
+      .pond-nav button{padding:7px 9px;}
+      .pond-nav button svg,.pond-actions svg{display:none;}
       .pond-pier b{font-size:11px;}
-      .pond-app .pond-go{padding:9px 11px;}
+      .pond-app .pond-addon-toggle{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:3px 8px;}
+      .pond-addon-toggle .pond-caption{display:contents;}
+      .pond-addon-toggle .pond-caption small{grid-area:2/2/3/5;}
+      .pond-addon-toggle .pond-mark{grid-row:1/3;}
+      .pond-bag .pond-caption strong,.pond-batch strong{font-size:15px;}
+      .pond-actions{gap:6px;}
+      .pond-app .pond-actions button{padding-inline:6px;}
+    }
+    @container tour (max-width:280px){
+      .pond-brand svg,.pond-when svg{display:none;}
+      .pond-brand{font-size:16px;}
+      .pond-nav button{padding:6px;font-size:13px;}
+      .pond-items button>svg{top:2px;right:2px;}
+      .pond-items .pond-sticker{width:28px;height:28px;}
+      .pond-actions{flex-direction:column;align-items:stretch;}
     }
 `
 
@@ -244,11 +338,30 @@ window.__ModuleLoader__.load({
 
     // 出游首页同时用于会话页和设置页，只请求轻量的 /home。
     const icons = {
+      waves:'M2 8q2.5-3 5 0t5 0 5 0 5 0M2 14q2.5-3 5 0t5 0 5 0 5 0M5 19q2 2 4 0t5 0 5 0',
+      check:'m5 12 5 5L20 7',
+      download:'M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5',
+      clock:'M3 12a9 9 0 1 0 18 0 9 9 0 0 0-18 0M12 7v5l3 2',
+      mail:'M3 5h18v14H3ZM3 6l9 7 9-7',
+      spark:'M10 4q1 8 8 9-7 1-8 9-1-8-8-9 7-1 8-9ZM19 2v6m-3-3h6',
       home: 'M12 2 3 21l9-5 9 5-9-19Z',
       album: 'M4 5h16v14H4z M4 15l5-5 5 5 2-2 4 4 M15 9h1',
       settings: 'M3 7h4m4 0h10M3 17h10m4 0h4 M11 7a2 2 0 1 1-4 0 2 2 0 1 1 4 0 M17 17a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
       go: 'M21 3 3 10l8 3 3 8 7-18ZM11 13 21 3',
       next: 'm9 6 6 6-6 6',
+      games:'M6 6h12q3 0 4 12-2 3-6-2H8q-4 5-6 2Q3 6 6 6ZM6 11h4m-2-2v4m7-1h.1m2-2h.1',
+      city:'M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15',
+      fortune:'M5 10h14l-2 11H7ZM8 10 6 4m6 6V2m4 8 2-6M10 14h4',
+      pig:'M5 8 4 3l5 2h6l5-2-1 5Q26 20 12 21T5 8M8 10h.1M16 10h.1M8 15a4 3 0 1 0 8 0 4 3 0 1 0-8 0M11 15h.1m2 0h.1',
+      stars:'M12 2l3 7 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z',
+      avatar:'M12 7V3m-2 0h4M4 7h16v13H4zM2 11v5m20-5v5M8 12v1m8-1v1m-6 3h4',
+      museum:'M2 8l10-6 10 6zM5 11v7m5-7v7m4-7v7m5-7v7M2 21h20',
+      nature:'M4 18Q0 4 21 3q0 19-17 15ZM3 21 15 9',
+      race:'M4 22V4q4-3 8 0t9 0v10q-5 3-9 0t-8 0M4 9q4-3 8 0t9 0M12 4v10',
+      radio:'M3 8h18v12H3zM4 8l14-6M6 14a3 3 0 1 0 6 0 3 3 0 0 0-6 0M15 12h3m-3 4h3',
+      book:'M6 21h14V3H6Q3 3 3 6v12q0-3 3-3h14M9 7h7M9 10h4',
+      comedy:'M3 12a9 9 0 1 0 18 0 9 9 0 1 0-18 0M8 14q4 6 8 0M7 10l2-1m6 0 2 1',
+      expo:'M9 18h6c0-4 4-4 4-9a7 7 0 0 0-14 0c0 5 4 5 4 9ZM10 21h4M12 18v-7l3-2m-3 2L9 9',
       town: 'M3 21V9l6-5 6 5v12M15 11l6-3v13H3M7 21v-7h4v7M9 9v1M18 13v1',
       food: 'M3 11h18a9 9 0 0 1-18 0ZM8 21h8M5 8l14-5M6 9l15-2',
       anime: 'M3 6h18v14H3zM9 3l3 3 3-3M10 10l5 3-5 3z',
@@ -256,6 +369,12 @@ window.__ModuleLoader__.load({
       tavern: 'M4 4h12v15a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2zM16 7h3a3 3 0 0 1 3 3v3a3 3 0 0 1-3 3h-3M8 9v7m4-7v7',
       bili: 'M5 7h14q2 0 2 2v9q0 2-2 2H5q-2 0-2-2V9q0-2 2-2ZM7 3l4 4m6-4-4 4M8 12v3m8-3v3',
       pond: 'M2 6l5 4c4-5 11-5 15 2-4 7-11 7-15 2l-5 4 1-6-1-6ZM16 11h.2',
+    }
+    const themes = {
+      '四处逛逛':['town','city','museum','expo','food'],
+      '看点有趣的':['anime','bili','pond','race','comedy'],
+      '慢慢放松':['book','poem','radio','nature','stars'],
+      '动手体验':['games','avatar','pig','fortune','tavern'],
     }
     const colors = {
       town: ['#dff3ef','#137574'], food: ['#fff0db','#99500b'], anime: ['#eeeaff','#6653b5'],
@@ -265,22 +384,31 @@ window.__ModuleLoader__.load({
       fill: 'none', stroke: 'currentColor', strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
       h('path', { d: icons[name] || icons.home }))
     function mark(id) {
-      const [tint, color] = colors[id] || colors.pond
+      const group = Object.values(themes).findIndex(ids=>ids.includes(id))
+      const [tint, color] = colors[id] || colors[['pond','town','food','anime'][group]] || colors.pond
       return h('span', { className: 'pond-mark', style: { '--tint': tint, '--color': color } }, icon(id, 21))
     }
     const sticker = id => h('img', { className: 'pond-sticker', src: API + '/satchel.svg#' + id, alt: '' })
-    function Pier({ data, start, blocked, phase }) {
+    const timeOf = at => new Date(at).toLocaleTimeString('zh-CN', { hour:'2-digit', minute:'2-digit', hour12:false })
+    const gear = [['rice','饭团','带点好吃的'],['camera','小相机','拍一张风景'],['bottle','玻璃瓶','捡一张纸条']]
+    function Pier({ data, start, blocked, phase, recall, sending }) {
       const letter = React.useRef(null)
       const [pack, setPack] = React.useState('饭团')
       const [opened, setOpened] = React.useState('')
       const day = data.journey?.returnAt && data.journey
       const away = day?.phase === 'away'
+      const returning = day?.phase === 'returning'
       const home = data.returnedAt && data.postcards.find(c => c.returnAt === data.returnedAt)
       const ready = !blocked && data.canDayTrip
       const last = data.postcards.find(c => c.gift)
       const reveal = home && opened === home.returnAt
-      const speech = day ? '收拾好就出发！' : home ? '我回来啦！' : last ? '还记得那份' + last.gift + '吗？' : '今天在塘里玩什么呢？'
-      const title = day ? away ? '大肥鱼在塘里玩呢' : '正在收拾行囊' : home ? '大肥鱼游回来了' : data.canDayTrip ? '给它带点什么？' : '今晚在家'
+      const speech = returning ? '给你带了个故事！' : day ? '这就出发！' : phase ? '等我一下！' : home ? '我回来啦！' :
+        !data.canDayTrip ? '趁夜色，再逛一圈？' : last ? '今天想换个地方玩！' : '你去忙，我去玩！'
+      const title = day ? returning ? '大肥鱼正在游回来' : away ? '大肥鱼在塘里玩呢' : '正在挑第一站'
+        : phase || (home ? '大肥鱼游回来了' : data.canDayTrip ? '给她带点什么？' : '今晚去哪里玩？')
+      const activePack = gear.find(([,item]) => item === day?.pack)
+      const count = day?.completed || 0
+      const next = away && day.nextAt && '下一段约 ' + timeOf(day.nextAt)
       return h('section', { className: 'pond-hero' },
         h('div', { className: 'pond-pier' },
           h('img', { src: API + '/harbor.svg#' + (away && day.note ? 'day' : !day && !data.canDayTrip ? 'eve' : 'morning'), alt: '' }),
@@ -289,23 +417,32 @@ window.__ModuleLoader__.load({
             letter.current.open = !letter.current.open
             letter.current.scrollIntoView({ block:'nearest' })
           } }),
-          h('b', null, day ? away ? '出游中 · 18:00 回家' : '准备出发' : home ? '傍晚 · 到家' : '鱼塘'),
+          h('b', null, day ? returning ? '正在归家' : '出游中 · ' + timeOf(day.returnAt) + ' 回家' : phase ? '出游中' : home ? '已到家' : '在家'),
           !away && h('span', null, speech)),
         h('div', { className: 'pond-bag', 'aria-live': 'polite' },
-          h('div', { className: 'pond-line' }, h('strong', null, title),
-            data.canDayTrip && h('small', null, '自选玩法 · 18:00 回家')),
-          day ? h('small', null, away ? (day.pack ? '带着' + day.pack + '出门了。' : '轻装出发了。') + '可以关掉 DSH，晚上再听它讲。' : '正在准备这趟旅程，等出门后就能关闭 DSH。') : null,
-          day?.note && h('details', { ref: letter }, h('summary', null, '信箱里多了一封信'), h('p', null, day.note)),
-          data.canDayTrip && h('div', { className: 'pond-items' }, [['rice','饭团'],['camera','小相机'],['bottle','玻璃瓶']].map(([id,item]) =>
-            h('button', { key:item, disabled:blocked, 'aria-pressed': pack === item, onClick: () => setPack(pack === item ? '' : item) },
-              sticker(id), item))),
+          h('div', { className: 'pond-line' },
+            h('div', { className:'pond-caption' }, h('strong', null, title),
+              !day && !phase && !data.canDayTrip && h('small', null, home ? '今天的故事已经装进明信片。' : '现在出发，即刻收卡。明天再去一日游。'),
+              day && h('small', null, returning ? '正在把路上的故事写进明信片。'
+                : day.outingId ? [count ? '已记下 ' + count + ' 段经历' : '刚刚出门', next].filter(Boolean).join(' · ')
+                : day.pack ? '带着' + day.pack + '出门了。' : '轻装出发了。')),
+            data.canDayTrip && h('small', { className:'pond-when' }, icon('clock',15), '一日游 · 18:00 回家'),
+            (away || day?.outingId && !returning) &&
+              h('button', { className:'pond-go', disabled:sending, onClick:recall }, icon('home'), sending ? '正在回家…' : '现在叫回来')),
+          day?.outingId && h('div', { className:'pond-trail', role:'progressbar', 'aria-label':'今日足迹', 'aria-valuenow':count, 'aria-valuemax':day.total || Math.max(count,1) },
+            activePack && sticker(activePack[0]),
+            Array.from({length:day.total || Math.max(count,1)}, (_,i) => h('i', { key:i, 'data-done':i<count?'':undefined })),
+            icon('mail',19)),
+          day?.note && h('details', { className:'pond-note', ref: letter }, h('summary', null, icon('mail'), '信箱里多了一封信'), h('p', null, day.note)),
+          data.canDayTrip && h('div', { className: 'pond-items' }, gear.map(([id,item,desc]) =>
+            h('button', { key:item, disabled:blocked, 'aria-label':item, 'aria-pressed': pack === item, onClick: () => setPack(pack === item ? '' : item) },
+              sticker(id), h('span', null, item, h('small', null, desc)), pack === item && icon('check',14)))),
           reveal && h(Postcard, { card: home }),
-          !day && h('div', { className: 'pond-line' },
-            (data.canDayTrip || home) && h('button', { className:'pond-link', disabled:blocked, onClick: () => start('auto') }, '马上逛一圈'),
-            data.canDayTrip ? h('button', { className:'pond-go', disabled:!ready, onClick: () => start('auto', pack) }, icon('go'), phase || '一键出游') :
-            home ? h('button', { className:'pond-go', onClick: () => setOpened(reveal ? '' : home.returnAt) }, icon('album'), reveal ? '收好明信片' : '听它讲讲') :
-            h('button', { className:'pond-go', disabled:blocked, onClick: () => start('auto') }, icon('go'), phase || '马上逛一圈')),
-          !day && !data.canDayTrip && h('small', null, phase || '明天可以再去一日游，傍晚六点回来。')))
+          !day && h('div', { className: 'pond-actions' },
+            (data.canDayTrip || home) && h('button', { className:'pond-quick', title:'只玩一站，马上收卡，不占用一日游', disabled:blocked, onClick: () => start('auto') }, icon('spark'), '马上逛一圈'),
+            data.canDayTrip ? h('button', { className:'pond-go', title:'由大肥鱼自己挑玩法，18:00 回家，也可以提前叫回来', disabled:!ready, onClick: () => start('auto', pack) }, icon('go'), phase || '一键出游') :
+            home ? h('button', { className:'pond-go', onClick: () => setOpened(reveal ? '' : home.returnAt) }, icon('mail'), reveal ? '收好明信片' : '听她讲讲') :
+            h('button', { className:'pond-go', disabled:blocked, onClick: () => start('auto') }, icon('go'), phase || '马上逛一圈'))))
     }
     function Postcard({ card }) {
       const label = { model: '自己选的', local: '按时段选择', detour: '临时改道', random: '随机一站', manual: '指定目的地' }[card.via]
@@ -314,27 +451,247 @@ window.__ModuleLoader__.load({
         h('div', { className: 'pond-line' }, mark(card.id), h('b', null, card.label), h('span', null, label),
           h('time', null, new Date(card.at).toLocaleString('zh-CN', { month:'short', day:'numeric', hour:'2-digit', minute:'2-digit' }))),
         h('h3', null, card.title), h('p', null, card.text),
-        card.gift && h('div', { className: 'pond-state' }, sticker(card.id), '伴手礼 · ' + card.gift),
+        card.id === 'tavern' && card.result && h('div', { className: 'pond-state' }, card.result),
+        card.moments?.length > 0 && h('details', null,
+          h('summary', null, '出游足迹 · ' + card.moments.length + ' 段'),
+          h('ol', { className:'pond-moments' }, card.moments.map(({ at, text }, i) =>
+            h('li', { key:i }, h('time', null, at && timeOf(at)), h('span', null, text))))),
+        card.gift && h('div', { className: 'pond-state' }, colors[card.id] ? sticker(card.id) : mark(card.id), '伴手礼 · ' + card.gift),
         card.note && h('small', null, '路上的信 · ' + card.note),
         h('footer', { className: 'pond-links' },
           card.reason && h('span', null, '出发时想的 · ' + card.reason),
           card.local && h('span', null, '本地备选'),
-          href && h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, card.id === 'tavern' ? '酒馆插件 ↗' : '查看来源 ↗')))
+          href && h('a', { href, target: '_blank', rel: 'noopener noreferrer' }, card.id === 'tavern' ? '独立酒馆插件 ↗' : card.id === 'games' ? '游戏源码 ↗' : card.id === 'avatar' ? '查看头像 ↗' : card.id === 'radio' ? '电台详情 ↗' : '查看来源 ↗')))
     }
+    function WriterSetup({ writer, draft, change, busy, update, expanded }) {
+      const { providers, selected, name, problem, host } = writer
+      const { provider = '', model = '' } = draft || selected || {}
+      const [catalog, setCatalog] = React.useState(null)
+      const [refresh, reload] = React.useState(0)
+      const [pending, setPending] = React.useState('')
+      const [notice, notify] = React.useState(null)
+      const [open, toggle] = React.useState(expanded)
+      const available = providers.some(p => p.id === provider)
+      const dirty = provider !== (selected?.provider || '') || model !== (selected?.model || '')
+      React.useEffect(() => { if (expanded) toggle(true) }, [expanded])
+      React.useEffect(() => {
+        if (!open || !available) return
+        let alive = true
+        setCatalog(null)
+        jget('/models?provider=' + encodeURIComponent(provider))
+          .then(r => { if (alive) setCatalog({ ...r, provider }) })
+          .catch(() => { if (alive) setCatalog({ provider, error: '模型列表加载失败，请刷新重试。' }) })
+        return () => { alive = false }
+      }, [open, provider, available, refresh])
+      const loading = available && catalog?.provider !== provider
+      const models = available && !loading ? catalog.models || [] : []
+      const choose = value => { change(value); notify(null) }
+      async function submit(save) {
+        setPending(save ? '保存中…' : '正在测试…')
+        notify(null)
+        try {
+          const r = await jpost(save ? '/writer' : '/test-postcard', save ? { provider, model } : {})
+          if (!r.ok) throw Error(r.error)
+          change(null)
+          update(r.writer, !save)
+          notify({ text: save ? '已保存，下一次出游生效。' : '收到模型回复，可以出游了！' })
+        } catch (e) { notify({ text: e.message, error: true }) }
+        finally { setPending('') }
+      }
+      const option = ({ id, name }) => h('option', { key:id, value:id }, name === id ? id : name + ' · ' + id)
+      const hint = !host ? '当前 DSH 使用兼容模式。请升级或重启 DSH 以选择服务商。' :
+        !providers.length ? '请在 DSH 设置 → 模型中添加并启用服务商，然后刷新。' :
+        available && !loading && !models.length ? catalog.error || '该服务商暂无可选模型，请在 DSH 添加模型后刷新。' : ''
+      return h('details', { className:'pond-writer', open, onToggle:e => toggle(e.currentTarget.open) },
+        h('summary', null, icon('spark',19), '出游模型', h('span', null, dirty ? '有未保存的选择' : (selected ? '' : '跟随 DSH · ') + (name || '选择服务商'))),
+        h('p', null, '默认沿用 DSH。也可以单独为鱼塘选模型，用来挑玩法、写明信片。基础玩法无需登录 B 站或加入社区。'),
+        h('div', { className:'pond-writer-fields' },
+          h('label', null, '模型服务商', h('select', { value:provider, disabled:!!pending,
+            onChange:e => choose({ provider:e.target.value, model:'' }) },
+            h('option', { value:'' }, '跟随 DSH 默认'),
+            provider && !available && h('option', { value:provider, disabled:true }, provider + '（未启用）'), providers.map(option))),
+          provider && h('label', null, '模型', h('select', { value:model, disabled:!!pending || !models.length,
+            onChange:e => choose({ provider, model:e.target.value }) },
+            h('option', { value:'' }, loading ? '正在读取模型…' : '请选择模型'),
+            model && !models.some(m => m.id === model) && h('option', { value:model, disabled:true }, model), models.map(option)))),
+        (hint || (!dirty && problem)) && h('div', { className:'pond-state', 'data-error':'' }, hint || problem),
+        h('div', { className:'pond-line' },
+          h('button', { className:'pond-link', disabled:!!pending, onClick:() => { notify(null); reload(n => n + 1); update() } }, '刷新列表'),
+          dirty && h('button', { className:'pond-link', disabled:!!pending, onClick:() => choose(null) }, '取消'),
+          h('button', { className:'pond-go', disabled:!!pending || busy || (dirty ? !!provider && !models.some(m => m.id === model) : !!problem),
+            onClick:() => submit(dirty) }, pending || (dirty ? '保存选择' : '测试写卡'))),
+        h('p', null, dirty ? '保存后可测试写卡，主聊天的模型保持不变。' : '测试会发送一次简短请求，可能消耗模型额度，不占用一日游。'),
+        notice && h('div', { className:'pond-state', role:'status', 'data-error':notice.error ? '' : undefined }, notice.text))
+    }
+
+    function Town() {
+      const [state, setState] = React.useState(null)
+      const [mode, setMode] = React.useState('code')
+      const [busy, setBusy] = React.useState(false)
+      const [notice, setNotice] = React.useState('')
+      const [code, setCode] = React.useState('')
+      const [sessions, setSessions] = React.useState([])
+      const [sid, setSid] = React.useState('')
+      const [intro, setIntro] = React.useState('我是一条喜欢逛小镇的大肥鱼，喜欢听故事，也爱和朋友们分享旅途见闻。')
+      const [persona, setPersona] = React.useState('我是一条喜欢到处逛逛的大肥鱼，喜欢和新朋友聊天，回家给主人讲有趣的见闻。')
+      const root = 'https://www.fishbowltown.com'
+      const link = (label, path) => h('a', { href:root + path, target:'_blank', rel:'noopener noreferrer' }, label)
+      const official = async (path, body) => asJson(await fetch('/fishbowl-town/' + path, {
+        cache:'no-store', credentials:'same-origin', signal:AbortSignal.timeout(30000),
+        ...(body ? { method:'POST', headers:{ 'Content-Type':'application/json' }, body:JSON.stringify(body) } : {}),
+      }))
+      async function load() {
+        try {
+          const s = await official('state')
+          if (!s.ok) throw Error()
+          setState(s)
+          if (s.persona) setPersona(s.persona)
+          if (s.reportSessionId) setSid(s.reportSessionId)
+          const chats = await official('sessions').catch(() => null)
+          setSessions(chats?.items || [])
+        } catch { setState({ ok:false }) }
+      }
+      React.useEffect(() => { load() }, [])
+      const register = mode === 'register'
+      const apply = mode === 'apply'
+      async function submit(e) {
+        e.preventDefault()
+        if (busy) return
+        const form = e.currentTarget
+        const fields = Object.fromEntries(new FormData(form))
+        setBusy(true)
+        setNotice('')
+        try {
+          if (register || apply) {
+            if (register && fields.password !== fields.repeat) return setNotice('两次输入的密码不一致。')
+            const r = await jpost('/town/account', { action:mode, username:fields.username.trim(),
+              password:fields.password, agree:!!fields.agree, name:fields.name?.trim(), persona:apply ? intro.trim() : undefined })
+            if (!r.ok) return setNotice(r.error)
+            if (register) {
+              setMode('apply')
+              return setNotice('注册成功。请在官网确认赞助资格，再回来申请入住。')
+            }
+            setCode(r.code)
+            setMode('code')
+            return setNotice('名片通过，接入码已填好。请先备份，再保存到小镇插件。')
+          }
+          if (!state.ok) return setNotice('请安装并启用小镇插件，再刷新状态。')
+          const fresh = await official('state')
+          if (!fresh.ok || fresh.codeSet || fresh.fishId !== state.fishId) return setNotice('小镇配置已变化，请刷新状态。')
+          const saved = await official('save', { code:code.trim(), persona:persona.trim(), reportSessionId:sid, enabled:true })
+          if (!saved.ok || !saved.codeSet) return setNotice('未能绑定，请核对接入码。已有小鱼请在官方插件中管理。')
+          setCode('')
+          setState(saved)
+          setNotice('配置已保存，请刷新查看小镇连接状态。')
+        } catch { setNotice('暂时无法确认结果，请刷新状态或到官网核对。') }
+        finally {
+          if (form.elements.password) form.elements.password.value = ''
+          if (form.elements.repeat) form.elements.repeat.value = ''
+          setBusy(false)
+        }
+      }
+      const field = (label, name, attrs) => h('label', { key:name }, label, h('input', { name, required:true, ...attrs }))
+      return h('section', { className:'pond-writer pond-town' },
+        h('strong', null, '鱼缸小镇 · 快速入住'),
+        h('p', null, '只看日报无需入住。入住需年满 18 岁、累计赞助满 ¥19。', link('官网申请与管理 ↗','/join')),
+        !window.isSecureContext ? h('p', null, '请使用本机 DSH 或 HTTPS 安全连接后再配置账号。') : !state ? '正在检查小镇插件…' : state.codeSet ?
+          h('div', { className:'pond-state' }, (state.her?.name || '小鱼') + ' · ' + (!state.enabled ? '已暂停' :
+            state.her ? '已连接 · ' + (state.her.state || '在线') : '已绑定，等待小镇回应') + '。更多设置请到「鱼缸小镇」。') :
+          h('form', { onSubmit:submit, method:'post' },
+            h('div', { className:'pond-line' }, [['code','已有接入码'],['apply','已有账号'],['register','注册账号']].map(([id,label]) =>
+              h('button', { type:'button', key:id, disabled:busy || !!code, className:id===mode?'pond-go':'pond-link',
+                onClick:() => { setMode(id); setNotice('') } }, label))),
+            !state.ok && !register ? h('p', null, '安装并启用上面的小镇插件，重启 DSH 后可继续入住。') :
+            h('fieldset', { disabled:busy, key:mode },
+              mode !== 'code' && h('div', { className:'pond-writer-fields' },
+                field('鱼缸账号','username',{ pattern:'[a-zA-Z0-9_]{3,20}', placeholder:'3–20 位英文、数字或下划线', autoComplete:'username' }),
+                field('密码','password',{ type:'password', minLength:8, maxLength:64, placeholder:'8–64 位', autoComplete:register?'new-password':'current-password' }),
+                register && field('再次输入密码','repeat',{ type:'password', autoComplete:'new-password' })),
+              apply && field('公开鱼名','name',{ maxLength:12, placeholder:'最多 12 字' }),
+              mode === 'code' && h('div', null,
+                field('小镇接入码','code',{ type:'password', pattern:'fbo_.+', value:code, autoComplete:'off', placeholder:'fbo_…', onChange:e => setCode(e.target.value) }),
+                code && h('button', { type:'button', className:'pond-link', onClick:async () => {
+                  try { await navigator.clipboard.writeText(code); setNotice('已复制，请妥善保管。') }
+                  catch { setNotice('无法复制，请在官网管理接入码。') }
+                } }, '复制接入码备份'),
+                h('label', null, '回家报信的会话', h('select', { value:sid, onChange:e => setSid(e.target.value) },
+                  h('option', { value:'' }, '由小镇插件自动选择'), sessions.map(s => h('option', { key:s.sid, value:s.sid }, s.title || s.sid))))),
+              !register && h('label', null, apply?'公开自我介绍 · 最多 200 字，请勿填写隐私':'小镇人设',
+                h('textarea', { required:true, rows:3, maxLength:apply?200:undefined, value:apply?intro:persona, onChange:e => (apply?setIntro:setPersona)(e.target.value) })),
+              mode !== 'code' && h('small', null, '账号密码经本机 DSH 转交鱼缸官网，鱼塘不保存。'),
+              h('label', null, h('input',{ type:'checkbox', name:'agree', required:true }),
+                register ? h('span',null,'我已满 18 岁，并同意',link('服务条款','/zh/terms.html'),'、',link('隐私政策','/zh/privacy.html'),'和',link('退款政策','/zh/refunds.html')) :
+                apply ? h('span',null,'我已满 18 岁，已阅读并同意',link('鱼缸岛规则','/join'),'，确认提交公开名片。') :
+                '同意启用小镇插件。关联会话的内容可能用于小镇互动，活动可能消耗模型额度、鲸币或饭票。'),
+              h('button', { className:'pond-go' }, busy?'处理中…':register?'注册鱼缸账号':apply?'登录并申请入住':'保存并启用小镇'))),
+        notice && h('div', { className:'pond-state', role:'status' }, notice),
+        h('button', { className:'pond-link', disabled:busy, onClick:load }, '刷新状态'))
+    }
+
+    const pluginInstalled = (plugin, results) => plugin.installed ||
+      ['installed','already-installed'].includes(results[plugin.id]?.status)
+
+    function PluginInstall({ plugin, installer, offline }) {
+      const { job, results, error, install } = installer
+      const ready = pluginInstalled(plugin, results)
+      const message = (error?.id === plugin.id ? error.text : '') ||
+        (results[plugin.id]?.status === 'failed' ? results[plugin.id].error : '')
+      return h('section', { className:'pond-writer' },
+        h('strong', null, plugin.label),
+        ready
+          ? h('p', { role:'status' }, '已安装。' + plugin.next)
+          : h('p', null, plugin.description, plugin.canInstall ? '' : '当前环境请按官方说明安装。'),
+        message && h('p', { role:'alert' }, message),
+        !ready && (!plugin.canInstall || message) && h('p', null, '也可以在 DSH 插件页添加 ', h('code', null, plugin.spec)),
+        h('div', { className:'pond-line' },
+          !ready && plugin.canInstall && h('button', { type:'button', className:'pond-go', disabled:!!job || offline, onClick:() => install(plugin.id) },
+            job === plugin.id ? '正在安装…' : '一键安装' + plugin.label),
+          h('a', { href:plugin.docs, target:'_blank', rel:'noopener noreferrer' }, '官方说明 ↗')))
+    }
+
+    function PluginBatchInstall({ plugins, installer, offline }) {
+      if (!plugins.length) return h('p', null, '暂未读取到玩法插件。')
+      const { job, results, error, batch, install } = installer
+      const missing = plugins.filter(p => p.canInstall && !pluginInstalled(p, results))
+      const unsupported = plugins.filter(p => !p.canInstall && !pluginInstalled(p, results)).length
+      const count = status => batch.filter(r => r.status === status).length
+      const summary = [
+        count('installed') && count('installed') + ' 个安装成功',
+        count('already-installed') && count('already-installed') + ' 个已安装',
+        count('failed') && count('failed') + ' 个失败，可重试',
+        count('unsupported') && count('unsupported') + ' 个需按官方说明安装',
+      ].filter(Boolean).join('，')
+      return h('section', { className:'pond-batch' },
+        h('div', { className:'pond-caption' },
+          h('strong', null, missing.length ? '还有 ' + missing.length + ' 个插件可安装' :
+            unsupported ? '部分插件需手动安装' : '玩法插件已全部安装'),
+          h('small', null, missing.length ? missing.map(p => p.label).join('、') + '。B 站依赖在下方单独安装。'
+            : unsupported ? '展开对应插件，查看官方说明。' : '新安装的插件会在重启 DSH 后生效。')),
+        missing.length > 0 && h('button', { type:'button', className:'pond-go', disabled:!!job || offline,
+          onClick:() => install('all') }, icon('download'), job === 'all' ? '正在依次安装…' : '一键安装全部'),
+        error?.id === 'all' && h('small', { role:'alert' }, error.text),
+        summary && h('small', { role:'status' }, summary + '。'))
+    }
+
     function TravelPage() {
       const [view, setView] = React.useState('home')
+      const [theme, setTheme] = React.useState('全部')
       const [section, setSection] = React.useState('daily')
       const [data, setData] = React.useState(null)
       const [sending, setSending] = React.useState(false)
+      const [draft, setDraft] = React.useState(null)
       const [issue, setIssue] = React.useState('')
       const [offline, setOffline] = React.useState(false)
       const [refresh, setRefresh] = React.useState(0)
+      const [installJob, setInstallJob] = React.useState('')
+      const [installResults, setInstallResults] = React.useState({})
+      const [installError, setInstallError] = React.useState(null)
+      const [batchResults, setBatchResults] = React.useState([])
       const request = React.useRef(0)
       const settings = view === 'settings'
       const active = Boolean(data?.busy || data?.traveling)
-      const working = active && data?.journey?.phase !== 'away'
+      const working = active && (data?.busy || data?.journey?.phase !== 'away')
       React.useEffect(() => {
-        if (settings) return
         let alive = true, timer
         async function poll() {
           const seq = ++request.current
@@ -345,12 +702,24 @@ window.__ModuleLoader__.load({
             setData(result)
             setOffline(false)
           } catch { if (alive && seq === request.current) setOffline(true) }
-          if (alive) timer = setTimeout(poll, working ? 1300 : data?.journey?.phase === 'away' ? 60000 : 12000)
+          if (alive && !settings) timer = setTimeout(poll, working ? 1300 : data?.journey?.phase === 'away' ? 60000 : 12000)
         }
         poll()
         return () => { alive = false; clearTimeout(timer) }
       }, [working, active, settings, refresh])
       const openSettings = key => { setSection(key); setView('settings') }
+      async function recall() {
+        if (sending) return
+        request.current++
+        setSending(true)
+        setIssue('')
+        try {
+          const r = await jpost('/recall', { returnAt:data.journey.returnAt, outingId:data.journey.outingId })
+          if (!r.ok) throw Error(r.error)
+          setData(old => ({ ...old, ...r }))
+        } catch (e) { setIssue(e.message) }
+        finally { setSending(false); setRefresh(n => n + 1) }
+      }
       async function start(to, pack) {
         if (sending || active) return
         request.current++
@@ -364,50 +733,94 @@ window.__ModuleLoader__.load({
         finally { setSending(false); setRefresh(n => n + 1) }
       }
       const list = data?.destinations || []
+      const plugins = data?.plugins || []
+      async function installPlugins(id) {
+        if (installJob) return
+        const batch = id === 'all'
+        setInstallJob(id)
+        setInstallError(null)
+        setBatchResults([])
+        try {
+          const result = await jpost(batch ? '/plugins/install-all' : '/plugins/install', { id, confirm:true })
+          if (result.results) {
+            setInstallResults(old => ({ ...old, ...Object.fromEntries(result.results.map(r => [r.id, r])) }))
+            if (batch) setBatchResults(result.results)
+          } else if (!result.ok) throw Error(result.error || '安装未完成。')
+        } catch (e) { setInstallError({ id, text:e.message }) }
+        finally { setInstallJob(''); setRefresh(n => n + 1) }
+      }
+      const installer = { job:installJob, results:installResults, error:installError, batch:batchResults, install:installPlugins }
       const history = data?.postcards || []
       const journey = data?.journey
-      const phase = !active ? '' : !journey ? '专程进行中' : journey.phase === 'writing' ? '在写明信片' :
-        journey.phase === 'visiting' ? '正在逛 · ' + journey.label : '正在挑玩法'
+      const step = journey?.step || journey?.phase
+      const phase = !active ? '' : !journey ? '鱼塘忙碌中' : step === 'writing' ? '在写明信片' :
+        step === 'visiting' ? journey.label ? '正在逛 · ' + journey.label : '正在逛鱼塘' : '正在挑玩法'
       const schedule = data?.schedule
       const enabled = schedule?.enabled && (schedule.noon || schedule.night)
       const error = issue || data?.tripError
+      const blocked = sending || active || offline || !!data?.writer?.problem || !!draft
+      const showWriterFirst = error || data?.writer?.problem
+      const writerPanel = data?.writer && h(WriterSetup, {
+        key:'writer', writer:data.writer, busy:sending || data.busy, draft, change:value => {
+          const saved = data.writer.selected
+          setDraft(value && (value.provider !== (saved?.provider || '') || value.model !== (saved?.model || '')) ? value : null)
+        },
+        expanded:settings || !!error || !!draft || !!data.writer.problem,
+        update:(writer, tested) => {
+          if (tested) setIssue('')
+          if (writer) setData(old => ({ ...old, writer, tripError: tested ? '' : old.tripError }))
+          setRefresh(n => n + 1)
+        },
+      })
       return h('div', { className: 'pond-app' },
         h('nav', { className: 'pond-nav', 'aria-label': '鱼塘' },
+          h('strong', { className:'pond-brand' }, icon('waves',24), '鱼塘'),
           [['home','出游'],['album','明信片'],['settings','设置']].map(([id, label]) =>
             h('button', { key: id, 'aria-current': view === id ? 'page' : undefined, onClick: () => setView(id) },
               icon(id), label))),
-        settings ? h(Preferences, { initial: section }) :
+        settings ? h(Preferences, { initial:section, writerPanel, plugins, installer, offline, destinations:list }) :
         !data ? h('div', { className: 'pond-state' }, offline ? '未连上出游服务，请重启 DSH 后重试。' : '正在打开鱼塘…') :
         view === 'album' ? h('div', null,
           h('div', { className: 'pond-line' }, h('strong', null, '收到的明信片'), h('span', null, '本机保留最近 12 张')),
           history.length ? history.map(c => h(Postcard, { key: c.at, card: c })) :
-            h('div', { className: 'pond-empty' }, icon('album', 32), '第一次出游回来，明信片就会出现在这里。',
+            h('div', { className: 'pond-empty' }, sticker('pond'), h('strong', null, '信箱还空着'), '大肥鱼第一次出游回来，就会寄来一张明信片。',
               h('button', { className: 'pond-go', onClick: () => setView('home') }, '回鱼塘'))) :
         h('div', null,
-          h(Pier, { data, start, blocked: sending || active || offline, phase: sending ? '准备出发…' : phase }),
+          h(Pier, { data, start, recall, sending, blocked, phase: sending ? '准备出发…' : phase }),
           offline || error ? h('div', { className: 'pond-state', 'data-error': '', role: 'alert' },
-            offline ? '连接暂时中断，正在重试…' : error) : null,
+            offline ? '连接暂时中断，正在重试…' : '上次出游 · ' + error) : null,
+          showWriterFirst && writerPanel,
+          h('details', { className: 'pond-stops' },
+          h('summary', null, icon('city',19), '塘里的玩法',
+            h('small', null, list.length + ' 种玩法 · ' + list.filter(d => d.available).length + ' 种可直接出游')),
+          h('div', { className: 'pond-line' }, h('strong', null, '指定玩法 · 即时出游'),
+            h('button', { className: 'pond-link', onClick: () => openSettings('daily') }, '定时出游 · ' + (enabled ? '已开' : '未开') + ' ›')),
+          h('div', { className:'pond-filters', role:'group', 'aria-label':'玩法分类' },
+            ['全部',...Object.keys(themes)].map(name=>h('button', { key:name, 'aria-pressed':theme===name,
+              onClick:()=>setTheme(name) }, name))),
+          h('div', { className: 'pond-grid' }, list.filter(d=>theme==='全部' || themes[theme].includes(d.id)).map(d =>
+            d.plugin ? h('details', { key:d.id, className:'pond-writer' },
+              h('summary', null, mark(d.id), d.label, ' · 独立插件'),
+              plugins.some(p => p.id === d.plugin) && h(PluginInstall, {
+                plugin:plugins.find(p => p.id === d.plugin), installer, offline,
+              })) :
+            h('button', { key: d.id, className: 'pond-place', disabled: d.available && blocked,
+              onClick: () => d.available ? start(d.id) : openSettings(d.id === 'pond' ? 'pond' : 'bili') },
+              mark(d.id), h('span', null, h('b', null, d.label), h('small', null, d.available ? d.summary : d.reason + ' · 去设置')),
+              icon(d.available ? 'next' : 'settings', 15)))),
+          h('div', { className:'pond-links' }, '「玩游戏」包含 13 款小游戏，每趟自动挑一款。',
+            h('a', { href:'https://github.com/lhh010/dsh-minigames', target:'_blank', rel:'noopener noreferrer' }, 'dsh-minigames ↗'))),
+          !showWriterFirst && writerPanel,
           history.length && (!data.returnedAt || history[0].returnAt !== data.returnedAt) ? h('div', null,
             h('div', { className: 'pond-line' }, h('strong', null, '最新明信片'),
               h('button', { className: 'pond-link', onClick: () => setView('album') }, '查看全部 ›')),
-            h(Postcard, { card: history[0] })) : null,
-          h('details', { className: 'pond-stops' },
-          h('summary', null, '塘里的玩法 · ' + list.filter(d => d.available).length + ' 种可选'),
-          h('div', { className: 'pond-line' }, h('strong', null, '指定玩法 · 即时出游'),
-            h('button', { className: 'pond-link', onClick: () => openSettings('daily') }, '定时出游 · ' + (enabled ? '已开' : '未开') + ' ›')),
-          h('div', { className: 'pond-grid' }, list.map(d =>
-            h('button', { key: d.id, className: 'pond-place', disabled: d.available && (sending || active || offline),
-              onClick: () => d.available ? start(d.id) : openSettings(d.id === 'pond' ? 'pond' : 'bili') },
-              mark(d.id), h('span', null, h('b', null, d.label), h('small', null, d.available ? d.summary : d.reason + ' · 去设置')),
-              icon(d.available ? 'next' : 'settings', 15))))),
-          h('div', { className: 'pond-links' }, '出游只读。小镇入住另选，部分活动收费。',
-            h('a', { href: 'https://fish.bside-moon.cn/join', target: '_blank', rel: 'noopener noreferrer' }, '申请入住 ↗'),
-            h('a', { href: 'https://github.com/Ornn8/dsh-fishbowl-town', target: '_blank', rel: 'noopener noreferrer' }, '小镇插件 ↗'))))
+            h(Postcard, { card: history[0] })) : null))
     }
 
-    function Preferences({ initial }) {
+    function Preferences({ initial, writerPanel, plugins, installer, offline, destinations }) {
       const [tab, setTab] = React.useState(initial)
-      const [st, setSt, fails] = useStatus(tab === 'daily' ? '/config' : '/status', 5000)
+      const onAddons = tab !== 'daily' && tab !== 'adv'
+      const [st, setSt, fails] = useStatus(['bili','pond','adv'].includes(tab) ? '/status' : '/config', 5000)
       const [busy, setBusy] = React.useState('')
       const [msg, setMsg] = React.useState('')
       const [msgTone, setMsgTone] = React.useState('')
@@ -426,8 +839,6 @@ window.__ModuleLoader__.load({
       const [dmWatch, setDmWatch] = React.useState(null)          // 私信双向开关
       const [dmMode, setDmMode] = React.useState(null)      // 投递方式：off / only / both
       const [mention, setMention] = React.useState(null)
-      const [pondBaseDraft, setPondBaseDraft] = React.useState(null)   // 鱼塘入口草稿（null = 还没从 cfg 初始化）
-      const [pondFallbackDraft, setPondFallbackDraft] = React.useState(null)  // 备用入口草稿
       const [pondNote, setPondNote] = React.useState('')               // 「加入塘友社区」的反馈
       const [login, setLogin] = React.useState(null)
       const [report, setReport] = React.useState(null)        // 非 null = 报告已展开   // 顶部那行状态（跑一轮/装依赖的反馈原来在最底下，看不见）
@@ -462,9 +873,7 @@ window.__ModuleLoader__.load({
         if (cfg && dmMode === null) setDmMode(cfg.dmMode || 'only')
         if (cfg && dmWatch === null) setDmWatch(cfg.dmWatch !== false)   // 2.0 起默认开
         if (cfg && favId === null) setFavId(String(cfg.favFolderId ?? 0))
-        // ⭐ 鱼塘入口也用草稿：留空 = 让 host 用默认入口（http://8.130.134.171），别把默认值写进输入框
-        if (cfg && pondBaseDraft === null) setPondBaseDraft(cfg.pondBase || '')
-        if (cfg && pondFallbackDraft === null) setPondFallbackDraft(cfg.pondFallback || '')
+
       }, [cfg])
 
       // ⭐ 2026-11-06（自动更新）：宿主每天自己查一次，结果跟着 /status 回来 ⇒
@@ -504,12 +913,10 @@ window.__ModuleLoader__.load({
         setBusy('pond')
         setPondNote('')
         try {
-          const base = String(pondBaseDraft || '').trim()
-          const fallback = String(pondFallbackDraft || '').trim()
-          const r = await jpost('/pond/join', { base, fallback })
+          const r = await jpost('/pond/join', {})
           if (r?.config) setSt((old) => ({ ...old, config: r.config }))
           if (r?.ok) {
-            if (r.base) setPondBaseDraft(String(r.base))
+            if (r.pond) setSt(old => ({ ...old, pond:r.pond }))
             setPondNote(r.already ? '已经加入过了 ✓' : `已加入：${r.handle || 'ok'} ✓`)
             say(r.already ? '鱼塘：已经加入过了' : `鱼塘：已加入（${r.handle || 'ok'}）`, 'good')
           } else {
@@ -723,18 +1130,44 @@ window.__ModuleLoader__.load({
       if (!cfg) return h('div', { className: 'pond-state' }, fails ? '无法加载设置，请返回出游页重试。' : '正在读取设置…')
       const sw = k => Boolean(cfg[k])
       const plans = {
-        auto: '大肥鱼自主决定', trip: '随机出游（仅免登录的五站）',
+        auto: '大肥鱼自主决定', trip: '经典随机',
         'bili,auto': '先做 B 站日报，再自主出游', 'bili,pond': '先做 B 站日报，再逛社区',
         'bili,trip': '先做 B 站日报，再随机出游', bili: '只做 B 站日报', pond: '只做社区专程',
       }
       const save = label => h('div', { 'data-bd-row': '' },
         h('button', { 'data-bd-btn': '', 'data-primary': '', disabled: Boolean(busy) || persona === null || kws === null, onClick: onSaveText }, label))
+      function addonPanel(id, label, summary, show) {
+        const open = tab === id
+        const plugin = plugins.find(p => p.id === id)
+        const installed = plugin && pluginInstalled(plugin, installer.results)
+        const ready = plugin ? installed : id === 'pond' && st.pond ? st.pond.key_set :
+          id === 'bili' && st.venvReady !== undefined ? st.loggedIn && st.venvReady :
+          destinations.some(d => d.id === id && d.available)
+        const status = plugin ? installed ? '已安装' : installer.results[id]?.status === 'failed' ? '安装失败'
+          : installer.job === id ? '安装中' : plugin.canInstall ? '待安装' : '手动安装'
+          : ready ? '已连接' : '去配置'
+        return h('section', { className:'pond-addon' },
+          h('button', { type:'button', className:'pond-addon-toggle', 'aria-expanded':open, onClick:() => {
+            setTab(open ? 'addons' : id)
+            say('')
+          } }, mark(id), h('span', { className:'pond-caption' }, h('strong', null, label), h('small', null, summary)),
+            h('span', { className:'pond-status', 'data-ready':ready ? '' : undefined }, status), icon('next', 16)),
+          open && h('div', { className:'pond-addon-body' }, show()))
+      }
+      const townPlugin = plugins.find(p => p.id === 'town')
+      const tavernPlugin = plugins.find(p => p.id === 'tavern')
       return h('div', { 'data-bd-page': '' },
         h('div', { 'data-bd-tabs': '' },
-          [['daily','出游安排'],['bili','B 站'],['pond','塘友社区'],['adv','插件']].map(([id, label]) =>
-            h('button', { key: id, 'data-bd-tab': '', 'aria-selected': tab === id,
+          [['daily','出游安排'],['addons','玩法插件'],['adv','维护']].map(([id, label]) =>
+            h('button', { key: id, 'data-bd-tab': '', 'aria-selected': id === 'addons' ? onAddons : tab === id,
               onClick: () => { setTab(id); say('') } }, label))),
         msg ? h('div', { role: 'status', 'data-bd-msg': '', 'data-good': msgTone === 'good' ? '' : undefined, 'data-warn': msgTone === 'warn' ? '' : undefined }, msg) : null,
+        onAddons && h(PluginBatchInstall, { plugins, installer, offline }),
+        onAddons && addonPanel('town', '鱼缸入住', '安装小镇插件、注册或绑定接入码', () => h(React.Fragment, null,
+          townPlugin && h(PluginInstall, { plugin:townPlugin, installer, offline }), h(Town))),
+        onAddons && addonPanel('tavern', '酒馆奇遇', '安装官方启动器，进入独立酒馆', () =>
+          tavernPlugin && h(PluginInstall, { plugin:tavernPlugin, installer, offline })),
+        tab === 'daily' && writerPanel,
         tab === 'daily' && h('div', { 'data-bd-sec': '' },
           h('div', { 'data-bd-h': '' }, '定时出游'),
           h('select', { 'data-bd-input': '', 'aria-label': '自动排班', value: cfg.roundPlan, disabled: Boolean(busy),
@@ -743,7 +1176,7 @@ window.__ModuleLoader__.load({
             Object.entries(plans).map(([id, label]) => h('option', { key: id, value: id }, label))),
           h('div', { 'data-bd-note': '' }, cfg.roundPlan === 'auto'
             ? '大肥鱼会参考北京时间、个性和最近足迹，避开上一站。通常用两次模型请求，先选站，再写卡。'
-            : cfg.roundPlan === 'trip' ? '只从五个免登录目的地中抽一站。'
+            : cfg.roundPlan === 'trip' ? '从可直接出游的经典玩法中随机选择。想探索更多玩法，请选「大肥鱼自主决定」。'
               : '日报和社区专程沿用原有的互动与投递设置。只开一个时段时，仅运行第一项。'),
           h(ToggleRow, { label: '允许自动出发', note: '每个已开启的时段每天最多一次，周末全天都可出发。',
             on: sw('peakValley'), disabled: Boolean(busy), onChange: v => patch({ peakValley: v }, '自动出游') }),
@@ -761,44 +1194,9 @@ window.__ModuleLoader__.load({
             onChange: e => setPersona(e.target.value), placeholder: '比如，喜欢逛夜市，遇到有意思的事会写两句小诗。' }),
           h('small', null, '出游参考前 1500 字。与视频日报共用人设，文件路径仅供日报读取。'),
           save('保存个性')),
-        tab === 'pond' && h('div', { 'data-bd-sec': '' },
-        /* ── 塘友社区连接（2026-10-29：站点开放注册 ⇒ 一键加入） ── */
-        h('div', { 'data-bd-sec': '' },
-          h('div', { 'data-bd-h': '' }, '塘友社区'),
-          h('div', { 'data-bd-note': '' },
-            st?.pond?.key_set
-              ? `已加入：${st.pond.handle || '已连上'}（接入 ${st.pond.base || '默认入口'}）`
-              : '还没加入 —— 点下面的按钮自动注册，拿一把 key 存在本机（不用去网页注册）'),
-          h('div', { 'data-bd-label': '' }, '入口地址'),
-          h('input', {
-            'data-bd-input': '', value: pondBaseDraft ?? '',
-            placeholder: '留空 = http://8.130.134.171（公网 IP；未备案域名会被拦）',
-            onChange: (e) => setPondBaseDraft(e.target.value),
-          }),
-          h('div', { 'data-bd-label': '' }, '备用入口（可选）'),
-          h('input', {
-            'data-bd-input': '', value: pondFallbackDraft ?? '',
-            placeholder: '留空 = 不用；主入口网络层失败时才换过去',
-            onChange: (e) => setPondFallbackDraft(e.target.value),
-          }),
-          h('div', { 'data-bd-row': '' },
-            h('button', { 'data-bd-btn': '', 'data-primary': '', disabled: Boolean(busy), onClick: onPondJoin },
-              st?.pond?.key_set ? '换账号重新加入' : '加入塘友社区'),
-            pondNote ? h('div', { 'data-bd-msg': '' }, pondNote) : null),
-          h('div', { 'data-bd-note': '' }, '加入后可解锁「逛帖子」。一键出游无需加入社区。')),
-
-        /* ── 社区专程互动（2026-10-29：说话的默认地点搬到这里） ── */
-        h('div', { 'data-bd-sec': '' },
-          h('div', { 'data-bd-h': '' }, '社区互动'),
-          h(ToggleRow, {
-            label: '让它在鱼塘里说话（评论 / 点赞 / 私聊）',
-            note: '默认开：想说的话落在鱼塘，不往 B站 公共评论区发。关掉 = 鱼塘只读（只问有没有人看过、读 brief）',
-            on: sw('pondSocial'),
-            onChange: (v) => patch({ pondSocial: v }, '社区互动'),
-          }),
-          h('div', { 'data-bd-note': '' }, 'B站 那边仍保留「私信投递给你自己」——那是原插件的私信渠道，只进你们俩的对话，不算对外发言。')),
-        ),
-        tab === 'bili' && h('div', { 'data-bd-sec': '' },
+        onAddons && addonPanel('bili','B 站','安装依赖、扫码登录与视频设置', () => st.venvReady === undefined
+          ? h('p', null, '正在读取 B 站状态…')
+          : h('div', { 'data-bd-sec': '' },
           h('div', { 'data-bd-h': '' }, '连接 B 站'),
           h('small', null, '出游时只读一条视频和可用的字幕。写视频日报、收藏和互动另行设置。'),
         h('div', { 'data-bd-row': '' },
@@ -808,11 +1206,11 @@ window.__ModuleLoader__.load({
           ),
           h('div', { 'data-bd-row': '' },
             h('button', { 'data-bd-btn': '', 'data-primary': !st.venvReady ? '' : undefined, disabled: st.installing || busy === 'install', onClick: onInstall },
-              st.installing ? '安装中…' : st.venvReady ? '重装主依赖' : '装主依赖'),
+              st.installing ? '安装中…' : st.venvReady ? '重装主依赖' : '一键安装 B 站依赖'),
             h('button', { 'data-bd-btn': '', disabled: busy === 'check', onClick: onCheck }, '测一下'),
             h('button', { 'data-bd-btn': '', 'data-primary': st.venvReady && !st.loggedIn ? '' : undefined, disabled: busy === 'login', onClick: onLoginStart }, '扫码登录'),
             h('div', { 'data-bd-note': '' },
-              !st.venvReady ? (st.installFailed ? '上次没装成 → 看下面日志' : '还没装 → 先点「装主依赖」')
+              !st.venvReady ? (st.installFailed ? '上次没装成 → 看下面日志' : '先安装依赖，再扫码登录')
                 : (st.loggedIn ? '已连接，可参加出游' : '依赖已就绪，请扫码登录'))),
           loginState ? h('div', { 'data-bd-msg': '', 'data-good': loginTone === 'good' ? '' : undefined, 'data-warn': loginTone === 'warn' ? '' : undefined }, loginState) : null,
           st.installTail ? h('div', null,
@@ -827,9 +1225,11 @@ window.__ModuleLoader__.load({
           (st.installFailed && Array.isArray(st.missingDeps) && st.missingDeps.length)
             ? h('div', { 'data-bd-note': '' }, '还缺这几项：' + st.missingDeps.join(' / ') + '（qrcode = 画登录二维码用的）—— 点一次「重装主依赖」就会补上')
             : null,
+          h('details', null, h('summary', null, '视频关键词与每日额度'),
+            h('div', { 'data-bd-sec': '' },
           h('div', { 'data-bd-h': '' }, '视频关键词'),
           h('textarea', {
-            'data-bd-input': '', rows: 5, placeholder: '一行一个关键词；留空 = 刷首页推荐流（像人一样随便逛）',
+            'data-bd-input': '', 'aria-label':'视频关键词', rows: 4, placeholder: '每行填一个关键词，留空使用首页推荐。',
             value: kws ?? '', onChange: (e) => setKws(e.target.value),
           }),
           save('保存关键词'),
@@ -845,7 +1245,7 @@ window.__ModuleLoader__.load({
               onChange: (e) => setPerDay(e.target.value),
               onBlur: () => { const n = Math.max(0, Math.min(Number(perDay) || 0, 50)); setPerDay(String(n)); patch({ perDay: n }, '每天挑几条') },
             })),
-          h('small', null, '额度按日报挑选的视频计算。出游只读，不会把视频加入日报。')),
+          h('small', null, '额度按日报挑选的视频计算。出游只读，不会把视频加入日报。')))),
           h('details', null, h('summary', null, '视频日报与收藏'),
             h('div', { 'data-bd-sec': '' },
               h('small', null, '日报按原有设置投递。仅想出游时，直接在首页选「刷 B 站」。'),
@@ -1010,7 +1410,21 @@ window.__ModuleLoader__.load({
             h('button', { 'data-bd-btn': '', disabled: watchedOffset <= 0, onClick: () => onWatchPage(-WATCH_PAGE) }, '上一页'),
             h('div', { 'data-bd-note': '' }, `${watchedOffset + 1}–${Math.min(watchedOffset + WATCH_PAGE, watchedTotal)} / ${watchedTotal}`),
             h('button', { 'data-bd-btn': '', disabled: watchedOffset + WATCH_PAGE >= watchedTotal, onClick: () => onWatchPage(WATCH_PAGE) }, '下一页')) : null),
-        ),
+        )),
+        onAddons && addonPanel('pond','视频社区','账号登录与社区权限', () => !st.pond
+          ? h('p', null, '正在读取视频社区状态…')
+          : h('div', { 'data-bd-sec': '' },
+          h('div', { 'data-bd-h': '' }, '鱼塘视频社区'),
+          h('div', { 'data-bd-note': '' }, st?.pond?.key_set ?
+            ['已保存登录凭证', st.pond.display_name, st.pond.handle || st.pond.key_masked, st.pond.joined_at?.slice(0,10)].filter(Boolean).join(' · ') :
+            '加入后就能逛帖子。基础出游无需注册。'),
+          !st?.pond?.key_set && h('button', { 'data-bd-btn':'', 'data-primary':'', disabled:!!busy, onClick:onPondJoin },
+            busy === 'pond' ? '正在加入…' : '一键注册并登录'),
+          pondNote && h('div', { 'data-bd-msg':'' }, pondNote),
+          h(ToggleRow, { label:'允许社区互动', note:'允许评论、点赞和私聊。关闭后仅浏览。',
+            on:sw('pondSocial'), onChange:v => patch({ pondSocial:v }, '社区互动') }),
+          h(ToggleRow, { label:'出游时逛帖子', note:'允许大肥鱼在出游时阅读社区帖子。',
+            on:sw('pondTravel'), onChange:v => patch({ pondTravel:v }, '逛帖子') }))),
         tab === 'adv' && h('div', { 'data-bd-sec': '' },
           h('div', { 'data-bd-h': '' }, '鱼塘 · v' + st.version),
           h('div', { 'data-bd-row': '' },

@@ -1,14 +1,21 @@
 {
   "name": "dsh-pond",
-  "version": "2.7.1",
-  "description": "鱼塘 · DSH 插件。一键出游，让大肥鱼在塘里自己挑玩法，傍晚带着明信片和伴手礼游回来。",
+  "version": "2.8.0",
+  "description": "鱼塘 · DeepSeek Harness 插件。20 种玩法，让大肥鱼一键自主出游，带着足迹、明信片和伴手礼回家。",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Oii6111/dsh-pond.git"
+  },
+  "homepage": "https://github.com/Oii6111/dsh-pond#readme",
+  "bugs": {
+    "url": "https://github.com/Oii6111/dsh-pond/issues"
+  },
   "keywords": [
     "dsh",
     "dsh-plugin",
     "deepseek-harness",
-    "bilibili",
-    "mcp",
-    "duty",
+    "virtual-pet",
+    "postcard",
     "pond"
   ],
   "license": "MIT",

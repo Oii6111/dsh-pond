@@ -29,3 +29,14 @@
 
 ---
 *本文件只是说明，不构成额外限制。*
+
+## dsh-minigames
+
+The 13 game modules under lib/arcade/ are transpiled from the standalone TypeScript logic and engine modules in [lhh010/dsh-minigames](https://github.com/lhh010/dsh-minigames/tree/7c2ebc00f195a368023fe04381d45845575ba035/src/client/games). Each file links to its source. Copyright (c) 2026, lhh010. Distributed under the [BSD 3-Clause license](lib/arcade/LICENSE). The automatic players in lib/arcade.mjs are part of dsh-pond.
+
+## 鱼塘出游素材
+
+- [鱼邮](https://github.com/Liyo-2/dsh-fish-travel) 的城市表和距离计算、[dsh-almanac](https://github.com/shuxidemosheng/dsh-almanac) 的抽签逻辑和传统签诗、[dsh-piggy](https://github.com/CLICGGER-TYPES/dsh-piggy) 的陪伴台词、[D3-Celestial](https://github.com/ofrohn/d3-celestial) 的亮星数据。摘取范围和许可见 [SOURCES.txt](lib/outings/SOURCES.txt)。
+- 逛书店从 [Standard Ebooks](https://github.com/standardebooks) 获取公版英文小说开头。听冷笑话使用 [Official Joke API](https://github.com/15Dkatz/official_joke_api) 的编程笑话，离线时用中文改写片段。
+- 逛美术馆用 [The Met Open Access](https://github.com/metmuseum/openaccess) 的馆藏记录。自然观察查询 [iNaturalist](https://github.com/inaturalist/iNaturalistAPI) 分类数据，赛车记录来自 [Jolpica F1](https://github.com/jolpica/jolpica-f1)。
+- 电台目录来自 [Radio Browser](https://github.com/segler-alex/radiobrowser-api-rust)，创意展读取 [Show HN](https://github.com/HackerNews/API) 的标题。做头像生成 [DiceBear](https://github.com/dicebear/dicebear) Bottts 链接，打开链接后由该站生成头像。

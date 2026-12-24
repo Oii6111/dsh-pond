@@ -4,9 +4,11 @@ import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { setImmediate as yieldTurn } from 'node:timers/promises'
+import { games, playGame } from '../lib/arcade.mjs'
 import { createJourney } from '../lib/journey.mjs'
 import { createLock, normalizePlan } from '../lib/departures.mjs'
 import { createRoutes, biliStop, pondStop } from '../lib/routes.mjs'
+import { nextMoment } from '../lib/day-trip.mjs'
 
 function setup(t, model, overrides = {}, clock) {
   const dir = mkdtempSync(join(tmpdir(), 'journey-'))
@@ -30,86 +32,115 @@ function setup(t, model, overrides = {}, clock) {
   return { journey, run, dir, log, routes, lock }
 }
 
-test('一日游跨宿主恢复，午间只显示便笺，18 点交付一次且不用重跑模型', async t => {
-  const now = new Date(2026, 4, 1, 8)
+test('足迹按小时增长，玻璃瓶线索触发实际游戏，重启后 18 点只交付一次', async t => {
+  t.mock.method(Math, 'random', () => 0)
+  const now = new Date(2026, 4, 1, 12)
   const clock = () => new Date(now)
   const prompts = []
   const model = async p => {
     prompts.push(p)
-    return p.includes('可选路线') ? '{"id":"tavern","reason":"隐藏的原因"}' : '隐藏的故事'
+    return p.includes('可选路线') ? '{"id":"poem","reason":"隐藏的原因"}' : '隐藏的故事'
   }
-  const { journey, dir, log, routes, lock } = setup(t, model, {}, clock)
-  const prior = Array.from({length:12}, (_,i)=>({id:'poem', text:'旧卡', at:new Date(2026,3,30-i).toISOString()}))
+  const visits = []
+  const draw = async id => {
+    visits.push(id)
+    if (id === 'games') return { ...await playGame('darts', 123), game:'darts' }
+    return { title:id, material:'实际体验的素材' }
+  }
+  const { journey, dir, log, routes, lock } = setup(t, model, { draw }, clock)
+  const prior = Array.from({length:12}, (_,i)=>({id:'stars', text:'旧卡', at:new Date(2026,3,30-i).toISOString()}))
   writeFileSync(join(dir,'postcards.json'), JSON.stringify(prior))
   assert.equal(journey.start('test','auto',{pack:'任意提示'}).started,false)
   assert.equal(journey.start('test','poem',{}).started,false)
-  const r = journey.start('test','auto',{pack:'小相机'})
+  const r = journey.start('test','auto',{pack:'玻璃瓶'})
   assert.equal(r.journey.phase, 'packing')
-  assert.equal(journey.status().journey.id, undefined)
+  assert.equal(r.journey.completed, 0)
+  assert.equal(r.journey.total, 7)
   assert.equal(journey.start('test','auto',{}).busy,true)
-  await yieldTurn()
+  await journey.tick()
   assert.equal(lock.busy,false)
-  assert.match(prompts[1],/小相机/)
-  assert.match(prompts[1],/双人船票/)
+  assert.equal(journey.status().journey.completed,1)
+  assert.equal(prompts.length,1)
+  now.setMinutes(59)
+  await journey.tick()
+  assert.deepEqual(visits,['poem'])
   journey.dispose()
   const other = createJourney({dir, log, routes, model, clock, lock:createLock(dir,log),persona:()=>''})
   assert.equal(other.status().journey.phase,'away')
-  assert.equal(other.status().journey.note,'')
   assert.deepEqual(other.status().postcards,prior)
-  assert.doesNotMatch(JSON.stringify(other.status()),/隐藏的|双人船票/)
-  assert.equal(other.start('window:noon:auto').started,false)
-  now.setHours(12)
-  assert.ok(other.status().journey.note)
+  assert.doesNotMatch(JSON.stringify(other.status()),/隐藏的|实际体验的素材/)
+  assert.equal(other.start('window:noon:auto').busy,true)
+  now.setHours(13,0)
+  await other.tick()
+  assert.equal(other.status().journey.completed,2)
+  assert.match(other.status().journey.note,/湿纸条/)
+  assert.deepEqual(visits,['poem'])
+  now.setHours(14)
+  await other.tick()
+  assert.equal(other.status().journey.completed,3)
+  assert.deepEqual(visits,['poem','games'])
   now.setHours(17,59,59,999)
   assert.equal(other.status().traveling,true)
   now.setHours(18,0,0,0)
+  await other.tick()
   assert.equal(other.status().traveling,false)
-  assert.equal(other.status().postcard.text,'隐藏的故事')
-  assert.equal(other.status().postcard.gift,'双人船票')
+  const card = other.status().postcard
+  assert.equal(card.text,'隐藏的故事')
+  assert.equal(card.moments.length,7)
+  assert.match(card.moments[2].text,/三镖分别得到/)
+  assert.equal(visits.length,3)
+  assert.match(prompts[1],/玻璃瓶/)
+  assert.match(prompts[1],/怎么接了个代打单/)
   assert.equal(other.status().postcards.length,12)
   assert.equal(other.start('test','auto',{}).started,false)
+  await other.tick()
+  assert.equal(prompts.length,2)
   now.setDate(2)
   now.setHours(8)
   assert.equal(other.status().canDayTrip,true)
   assert.equal(other.status().returnedAt,'')
-  assert.equal(other.status().postcards.filter(c=>c.gift).length,1)
-  assert.equal(prompts.length,2)
 })
 
-test('一日游失败能重新出发，空手出行、隔天查看都不丢卡', async t => {
-  const now = new Date(2026, 4, 1, 17, 59)
-  let fail = true
+test('模型无法写卡时仍交付实际足迹', async t => {
+  const now = new Date(2026,4,1,17,59)
   const { journey } = setup(t, async p => {
-    if (p.includes('可选路线')) return '{"id":"tavern"}'
-    if (fail) throw Error('未登录')
-    return '今天很开心'
-  }, {}, ()=>new Date(now))
-  journey.start('test','auto',{})
-  await yieldTurn()
-  assert.equal(journey.status().tripError,'未登录')
-  assert.equal(journey.status().canDayTrip,true)
-  fail = false
-  assert.ok(journey.start('test','auto',{pack:''}).started)
-  await yieldTurn()
-  now.setDate(3)
-  assert.equal(journey.status().postcard.pack,'')
-  assert.equal(journey.status().postcard.text,'今天很开心')
-  assert.equal(journey.status().canDayTrip,true)
+    if (p.includes('可选路线')) return '{"id":"poem"}'
+    throw Error('未登录')
+  }, {}, () => new Date(now))
+  journey.start('test','auto',{pack:''})
+  await journey.tick()
+  const {returnAt,outingId} = journey.status().journey
+  assert.equal(journey.status().journey.total,1)
+  assert.equal(journey.recall(returnAt,outingId).ok,true)
+  await journey.tick()
+  const {postcard} = journey.status()
+  assert.match(postcard.text,/记在下面/)
+  assert.equal(postcard.pack,'')
+  assert.equal(postcard.moments.length,1)
+})
+
+test('带同一件行囊时会换一条线索，后续路线跟着改变', () => {
+  const available = ['poem', 'games', 'radio']
+  const day = { pack:'玻璃瓶', steps:[{kind:'stop', id:'poem'}], previousThread:'bottle' }
+  const note = nextMoment(day, available)
+  assert.equal(note.thread,'rain')
+  assert.deepEqual(nextMoment({ ...day, steps:[...day.steps,note] }, available), { target:'radio', thread:'rain' })
 })
 
 test('自主决策只列可用站点，排除上一站，选站和写卡分开', async t => {
   const prompts = []
   const { dir, run, journey } = setup(t, async p => {
     prompts.push(p)
-    return prompts.length === 1 ? '{"id":"tavern","reason":"想听个故事"}' : '船靠岸了。'
+    if (p.includes('可选路线')) return '{"id":"poem","reason":"想听个故事"}'
+    return '船靠岸了。'
   })
-  writeFileSync(join(dir, 'postcard.json'), JSON.stringify({ id:'poem', at:'2026-01-01', text:'以前的卡' }))
+  writeFileSync(join(dir, 'postcard.json'), JSON.stringify({ id:'stars', at:'2026-01-01', text:'以前的卡' }))
   assert.match(journey.start('test','bili').error, /需登录/)
   const s = await run()
   assert.equal(prompts.length, 2)
   assert.match(prompts[0], /喜欢热闹/)
-  assert.doesNotMatch(prompts[0], /"id":"(bili|pond|poem)"/)
-  assert.match(prompts[1], /阿渡/)
+  assert.doesNotMatch(prompts[0], /"id":"(bili|pond|tavern|stars)"/)
+  assert.match(prompts[1], /唐詩|詩里|两句|一首/)
   assert.equal(s.postcard.via, 'model')
   assert.equal(s.postcard.reason, '想听个故事')
   assert.equal(s.postcards[1].text, '以前的卡')
@@ -163,8 +194,115 @@ test('模型给出任意地址时本地选站，跨实例互斥，最多保留 1
   assert.equal(journey.start('test').busy, true)
   other.release()
   assert.equal((await run()).postcard.via, 'local')
-  for (let i = 0; i < 13; i++) await run('tavern')
+  for (let i = 0; i < 13; i++) await run('poem')
   assert.equal(journey.status().postcards.length, 12)
   assert.equal(normalizePlan('BILI，pond'), 'bili,pond')
   assert.equal(normalizePlan('invalid'), 'auto')
+})
+
+test('提前归家只带已经完成的足迹，重启及到点不重复写卡', async t => {
+  const now = new Date(2026,4,1,8)
+  const clock = () => new Date(now)
+  let calls = 0
+  const model = async () => ++calls === 1 ? '{"id":"poem","reason":"去玩"}' : '提前回来了'
+  const { journey, dir, log, routes, lock } = setup(t, model, {}, clock)
+  const { returnAt, outingId } = journey.start('test','auto',{ pack:'饭团' }).journey
+  await journey.tick()
+  now.setHours(11)
+  assert.equal(journey.status().postcard, null)
+  assert.equal(journey.recall(returnAt,'stale').ok, false)
+  assert.equal(journey.recall(returnAt,outingId).journey.phase, 'returning')
+  await journey.tick()
+  const result = journey.status()
+  assert.equal(result.postcard.text, '提前回来了')
+  assert.equal(result.postcard.moments.length, 1)
+  assert.ok(result.postcard.gift)
+  assert.equal(result.canDayTrip, false)
+  assert.equal(journey.start('test','auto',{}).started,false)
+  assert.equal(result.traveling, false)
+  assert.equal(journey.recall(returnAt, outingId).ok, false)
+  now.setHours(18)
+  const next = createJourney({ dir, routes, log, model, lock, clock })
+  await next.tick()
+  assert.equal(next.status().postcards.length, 1)
+  assert.equal(calls, 2)
+})
+
+test('第一站尚未完成时也可以叫回来，不写未完成的活动', async t => {
+  const now = new Date(2026,4,1,12)
+  let writing = false
+  let notify
+  const visiting = new Promise(resolve => { notify = resolve })
+  const draw = async (id, last, read, signal) => {
+    notify()
+    return new Promise((_, reject) => {
+      signal.addEventListener('abort', () => reject(signal.reason), { once:true })
+    })
+  }
+  const { journey } = setup(t, async p => {
+    if (p.includes('可选路线')) return '{"id":"poem"}'
+    writing = true
+  }, { draw }, () => new Date(now))
+  const { returnAt, outingId } = journey.start('test','auto',{}).journey
+  await visiting
+  assert.equal(journey.recall(returnAt,outingId).ok,true)
+  await journey.tick()
+  const result = journey.status()
+  assert.equal(result.traveling,false)
+  assert.equal(result.postcard.moments.length,0)
+  assert.equal(writing,false)
+})
+
+test('能接回旧版已经写好明信片的一日游', async t => {
+  const now = new Date(2026,4,1,12)
+  const { journey, dir } = setup(t, () => assert.fail('旧卡无需重写'), {}, () => now)
+  const due = new Date(2026,4,1,18).toISOString()
+  writeFileSync(join(dir,'postcard.json'), JSON.stringify({id:'poem',text:'旧版封存卡',returnAt:due,at:due}))
+  assert.equal(journey.status().journey.phase,'away')
+  assert.equal(journey.recall(due).postcard.text,'旧版封存卡')
+})
+
+test('13 款上游游戏运行并产生可复现的成绩、午间便笺和归家礼物', async t => {
+  assert.equal(Object.keys(games).length, 13)
+  for (const id of Object.keys(games)) {
+    const result = await playGame(id, 123)
+    assert.deepEqual(await playGame(id, 123), result)
+    assert.match(result.material, /[0-9]/)
+    assert.doesNotMatch(result.material, /undefined|NaN|Infinity/)
+    assert.ok(result.url.endsWith('/games/' + id))
+  }
+  const prompts = []
+  const { journey } = setup(t, async p => {
+    prompts.push(p)
+    return prompts.length === 1 ? '{"id":"games"}' : '我回来啦'
+  }, {}, () => new Date(2026, 4, 1, 13))
+  const { journey:day } = journey.start('test','auto',{pack:'饭团'})
+  await journey.tick()
+  const away = journey.status()
+  assert.equal(away.postcard, null)
+  assert.equal(journey.recall(day.returnAt).ok,true)
+  await journey.tick()
+  const { postcard } = journey.status()
+  const game = games[postcard.url.split('/').at(-1)]
+  assert.equal(postcard.id,'games')
+  assert.equal(away.journey.note,game[3])
+  assert.equal(postcard.gift,game[2])
+  assert.ok(prompts[1].includes(postcard.title))
+  assert.ok(prompts[0].includes('"id":"games"'))
+  for (const id of Object.keys(games)) assert.ok(!prompts[0].includes('"id":"'+id+'"'))
+  await assert.rejects(playGame('../config'), /未知游戏/)
+})
+
+test('旧版单款游戏足迹按玩游戏一站去重，旧卡仍保留原名', async t => {
+  const { journey, dir, run } = setup(t, async p => {
+    if (!p.includes('可选路线')) return '今天去看星星'
+    assert.ok(!p.includes('"id":"games"'))
+    return '{"id":"stars"}'
+  })
+  writeFileSync(join(dir,'postcards.json'),JSON.stringify([{id:'fishing',label:'塘边钓鱼',text:'旧战绩',at:'2026-01-01'}]))
+  assert.equal(journey.status().destinations.filter(d=>d.id==='games').length,1)
+  const s = await run()
+  assert.equal(s.postcard.id,'stars')
+  assert.equal(s.postcard.via,'model')
+  assert.equal(s.postcards[1].label,'塘边钓鱼')
 })
